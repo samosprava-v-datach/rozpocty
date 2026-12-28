@@ -1,0 +1,110 @@
+{
+  "documents": {
+    "account_2025": {"title": "Záverečný účet hlavného mesta za rok 2025", "url": "https://bratislavask.s3.bratislava.sk/upload/Zaverecny_ucet_hlavneho_mesta_Slovenskej_republiky_Bratislavy_za_rok_2025_a_Hodnotiaca_sprava_programoveho_rozpoctu_2025_2b076adc05.pdf"},
+    "controller_2025": {"title": "Stanovisko mestskej kontrolórky k záverečnému účtu za rok 2025", "url": "https://bratislavask.s3.bratislava.sk/upload/stanovisko_mestskej_kontrolorky_ZU_2025_94f7423f40.pdf"},
+    "accounts_page": {"title": "Záverečné účty hlavného mesta za roky 2014 až 2025", "url": "https://bratislava.sk/mesto-bratislava/transparentne-mesto/rozpocet-a-hospodarenie/zaverecny-ucet"},
+    "notes_2025": {"title": "Poznámky k účtovnej závierke mesta za rok 2025", "url": "https://www.registeruz.sk/cruz-public/domain/financialreport/attachment/12419834"},
+    "transport_2025": {"title": "Účtovná závierka Dopravného podniku Bratislava za rok 2025", "url": "https://www.registeruz.sk/cruz-public/domain/financialreport/attachment/12496028"},
+    "budget_2026": {"title": "Informácia o rozpočtovom hospodárení k 30. 9. 2026", "url": "https://zastupitelstvo.bratislava.sk/data/att/dd8/169122.1cb9f1.pdf"}
+  },
+  "budget_years": {
+    "note": "Budget of the city with its budgetary organisations, in euros, without the 17 boroughs. 2014 to 2018 from the closing accounts of each year, 2019 to 2025 from the opinions of the controller. income_tax and property_tax are items 110 and 120, capital_grants item 320. Residents: Statistical Office as quoted by the controller; the census of 2021 raised the number.",
+    "rows": [
+      {"year": 2014, "current_revenues": 220711096, "current_expenses": 206802265, "capital_revenues": 17891599, "capital_expenses": 32911270, "capital_grants": 13894577, "income_tax": 93734535, "property_tax": 27545590, "residents": 419678},
+      {"year": 2015, "current_revenues": 238108614, "current_expenses": 214877531, "capital_revenues": 52452493, "capital_expenses": 85610608, "capital_grants": 51112931, "income_tax": 106610406, "property_tax": 27540010, "residents": 422932},
+      {"year": 2016, "current_revenues": 269437148, "current_expenses": 246241733, "capital_revenues": 23328022, "capital_expenses": 21695256, "capital_grants": 10314472, "income_tax": 121603408, "property_tax": 28496881, "residents": 425923},
+      {"year": 2017, "current_revenues": 275468606, "current_expenses": 251690238, "capital_revenues": 5413677, "capital_expenses": 29844175, "capital_grants": 2057702, "income_tax": 132183851, "property_tax": 32802703, "residents": 429564},
+      {"year": 2018, "current_revenues": 304278539, "current_expenses": 273668303, "capital_revenues": 3592760, "capital_expenses": 28749457, "capital_grants": 1732315, "income_tax": 150720481, "property_tax": 33724229, "residents": 432864},
+      {"year": 2019, "current_revenues": 328842383, "current_expenses": 299808142, "capital_revenues": 1059688, "capital_expenses": 41539215, "capital_grants": 224028, "income_tax": 168693621, "property_tax": 33969964, "residents": 437726},
+      {"year": 2020, "current_revenues": 347041681, "current_expenses": 339153584, "capital_revenues": 57222059, "capital_expenses": 59131119, "capital_grants": 54887182, "income_tax": 168688516, "property_tax": 46417624, "residents": 440948},
+      {"year": 2021, "current_revenues": 362851566, "current_expenses": 365550557, "capital_revenues": 15895212, "capital_expenses": 20517946, "capital_grants": 12777835, "income_tax": 177323797, "property_tax": 46774037, "residents": 475577},
+      {"year": 2022, "current_revenues": 392951151, "current_expenses": 383772956, "capital_revenues": 8505697, "capital_expenses": 41698887, "capital_grants": 2347082, "income_tax": 195970575, "property_tax": 47562530, "residents": 476922},
+      {"year": 2023, "current_revenues": 468470491, "current_expenses": 452178509, "capital_revenues": 26570655, "capital_expenses": 75956205, "capital_grants": 13642954, "income_tax": 222270374, "property_tax": 48409164, "residents": 478040},
+      {"year": 2024, "current_revenues": 505743392, "current_expenses": 478605205, "capital_revenues": 24299784, "capital_expenses": 97883678, "capital_grants": 18265851, "income_tax": 217021340, "property_tax": 67461792, "residents": 479389},
+      {"year": 2025, "current_revenues": 570291190, "current_expenses": 548738468, "capital_revenues": 39765433, "capital_expenses": 74477003, "capital_grants": 36265064, "income_tax": 217323080, "property_tax": 68444592, "residents": 480902}
+    ]
+  },
+  "statutory_debt": {
+    "note": "2014: closing account 2014 p. 241; 2015 to 2017: closing account 2019 p. 24; 2018 to 2025: account_2025 p. 28. The loan of the National Development Fund (excluded_loans) is left out by law; the register shows it among bank loans only in 2023.",
+    "rows": [
+      {"year": 2014, "debt": 110811500, "debt_pct": 51.85},
+      {"year": 2015, "debt": 127311500, "debt_pct": 57.68},
+      {"year": 2016, "debt": 127311500, "debt_pct": 53.47},
+      {"year": 2017, "debt": 134311500, "debt_pct": 49.85},
+      {"year": 2018, "debt": 142311500, "debt_pct": 51.66},
+      {"year": 2019, "debt": 137978167, "debt_pct": 45.35},
+      {"year": 2020, "debt": 159453705, "debt_pct": 48.49},
+      {"year": 2021, "debt": 156556372, "debt_pct": 45.11},
+      {"year": 2022, "debt": 173659039, "debt_pct": 47.86},
+      {"year": 2023, "debt": 186452833, "debt_pct": 47.45, "excluded_loans": 13300000},
+      {"year": 2024, "debt": 215898167, "debt_pct": 46.09},
+      {"year": 2025, "debt": 232194583, "debt_pct": 45.91}
+    ]
+  },
+  "account": {
+    "note": "account_2025: taxes shared with the boroughs p. 309 and 310, kindergartens p. 105, loans outside the ratio and debt service p. 28, fines p. 15, parking p. 15. controller_2025: financing p. 5 to 7, grants p. 5, reserve fund p. 17, adjusted result p. 2. notes_2025: overdue receivables and payables, tables 4 and 8.",
+    "year": 2025,
+    "service_pct": 5.14,
+    "income_tax_all": 287910389,
+    "income_tax_boroughs": 71978879,
+    "property_tax_all": 134726988.76,
+    "property_tax_boroughs": 67363494.38,
+    "kindergarten_grant": 45956028,
+    "previous_years_money": 8003733.86,
+    "excluded_debt": 12666666.67,
+    "adjusted_result": -19269256.07,
+    "loans_received": 30434052,
+    "funds_used": 14889175.06,
+    "principal_paid": 14352650.67,
+    "reserve_fund_start": 22809957.2,
+    "reserve_fund_end": 17786596.46,
+    "overdue_payables": 15557019.89,
+    "overdue_payables_previous": 15865060.0,
+    "overdue_receivables": 35743076.18,
+    "overdue_receivables_previous": 30545152.52,
+    "fines": 7449372.36,
+    "fines_previous": 5616537.3,
+    "parking": 13352792.28,
+    "parking_previous": 10080241.16,
+    "current_grants": 185922774.79,
+    "current_grants_previous": 127731181.0,
+    "transport_subsidy": 103195935
+  },
+  "transport_company": {
+    "note": "transport_2025 p. 3 and 4. It reports under IFRS, so the register has only a PDF.",
+    "year": 2025,
+    "assets": 512278985,
+    "equity": 28628871,
+    "bank_loans": 72381713,
+    "revenues": 164162116,
+    "net_result": -1005962
+  },
+  "budget": {
+    "note": "budget_2026 p. 3 to 21. Change it when the city publishes a newer report.",
+    "year": 2026,
+    "until": "2026-09-30",
+    "loans_received": 0,
+    "principal_paid": 12643278.59,
+    "revenues": {
+      "current": {"approved": 604116686, "amended": 611312117, "executed": 469668768.87},
+      "capital": {"approved": 111848340, "amended": 111509340, "executed": 35088280.81},
+      "financial": {"approved": 44507497, "amended": 66943382, "executed": 12255205.75}
+    },
+    "expenses": {
+      "current": {"approved": 603671980, "amended": 613988057, "executed": 432063458.79},
+      "capital": {"approved": 136232625, "amended": 155202038, "executed": 68095210.97},
+      "financial": {"approved": 20567918, "amended": 20574744, "executed": 14643278.59}
+    },
+    "totals": {"approved": 760472523, "amended": 789764839, "revenues_executed": 517012255.43, "expenses_executed": 514801948.35},
+    "programs": [
+      {"code": 1, "name": "Mobilita a verejná doprava", "current": {"approved": 124883137, "amended": 124928260, "executed": 88486704.3}, "capital": {"approved": 3983180, "amended": 6025609, "executed": 98680.27}},
+      {"code": 2, "name": "Verejná infraštruktúra", "current": {"approved": 42362662, "amended": 44678479, "executed": 26350056.14}, "capital": {"approved": 110729507, "amended": 121165369, "executed": 59798458.75}},
+      {"code": 3, "name": "Poriadok a bezpečnosť", "current": {"approved": 64215293, "amended": 66108902, "executed": 44766236.59}, "capital": {"approved": 227000, "amended": 509968, "executed": 289918.37}},
+      {"code": 4, "name": "Kultúra, šport, podpora služieb a cestovného ruchu", "current": {"approved": 43012416, "amended": 46635340, "executed": 33868748.63}, "capital": {"approved": 6643796, "amended": 8764607, "executed": 3264581.17}},
+      {"code": 5, "name": "Vzdelávanie a voľný čas", "current": {"approved": 213485689, "amended": 220991778, "executed": 165663669.26}, "capital": {"approved": 25500, "amended": 145500, "executed": 145500.0}},
+      {"code": 6, "name": "Sociálna pomoc a sociálne služby", "current": {"approved": 34640365, "amended": 32488154, "executed": 22154526.45}, "capital": {"approved": 1934729, "amended": 2830446, "executed": 293856.88}},
+      {"code": 7, "name": "Efektívna a transparentná samospráva", "current": {"approved": 71574150, "amended": 68503675, "executed": 45389346.38}, "capital": {"approved": 3902188, "amended": 4772940, "executed": 1653835.29}},
+      {"code": 8, "name": "Správa a nakladanie s majetkom mesta", "current": {"approved": 9498268, "amended": 9653469, "executed": 5384171.04}, "capital": {"approved": 8786725, "amended": 10987599, "executed": 2550380.24}}
+    ]
+  }
+}

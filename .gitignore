@@ -1,0 +1,7 @@
+data/raw/
+__pycache__/
+*.pyc
+.pytest_cache/
+# written by build.py
+site/index.html
+site/*/index.html

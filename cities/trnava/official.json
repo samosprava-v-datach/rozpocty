@@ -1,0 +1,77 @@
+{
+  "documents": {
+    "account_2025": {
+      "title": "Záverečný účet mesta Trnava za rok 2025",
+      "url": "https://www.trnava.sk/content/files/transparentnost/zaverecnyucet2025_hodnotiaca%20sprava2025.pdf"
+    },
+    "controller_2025": {
+      "title": "Stanovisko hlavnej kontrolórky k záverečnému účtu za rok 2025",
+      "url": "https://www.trnava.sk/content/files/Kontrolor/odborne_stanovisko_HK_k_navrhu_ZU_2025.pdf"
+    },
+    "controller_2024": {
+      "title": "Stanovisko hlavnej kontrolórky k záverečnému účtu za rok 2024",
+      "url": "https://www.trnava.sk/content/files/Kontrolor/odborne_stanovisko_HK_navrh_ZU_2024.pdf"
+    },
+    "budget_2026": {
+      "title": "Rozpočet mesta Trnava na roky 2026 – 2028",
+      "url": "https://www.trnava.sk/content/files/podstr/rozpocet2026-2028.pdf"
+    }
+  },
+  "statutory_debt": {
+    "note": "base: current revenues of the previous year including budgetary organisations. 2014: controller_2024 p. 12; 2015 to 2025: controller_2025 p. 16.",
+    "rows": [
+      {"year": 2014, "base": 40944119.00, "debt_pct": 29.19, "service_pct": 4.78},
+      {"year": 2015, "base": 41614184.00, "debt_pct": 24.87, "service_pct": 5.26},
+      {"year": 2016, "base": 44160963.00, "debt_pct": 19.81, "service_pct": 4.79},
+      {"year": 2017, "base": 49197123.00, "debt_pct": 17.44, "service_pct": 5.20},
+      {"year": 2018, "base": 52193163.00, "debt_pct": 15.40, "service_pct": 5.37},
+      {"year": 2019, "base": 55463795.00, "debt_pct": 16.22, "service_pct": 5.18},
+      {"year": 2020, "base": 60123085.00, "debt_pct": 18.34, "service_pct": 5.61},
+      {"year": 2021, "base": 65886008.00, "debt_pct": 13.45, "service_pct": 5.05},
+      {"year": 2022, "base": 70220855.00, "debt_pct": 22.94, "service_pct": 3.98},
+      {"year": 2023, "base": 75838506.00, "debt_pct": 21.43, "service_pct": 4.63},
+      {"year": 2024, "base": 84668649.00, "debt_pct": 24.77, "service_pct": 6.27},
+      {"year": 2025, "base": 87628043.26, "debt_pct": 31.19, "service_pct": 6.65}
+    ]
+  },
+  "budget_result": {
+    "note": "Current and capital budget without financial operations, after the statutory adjustment. controller_2025 p. 6.",
+    "rows": [
+      {"year": 2021, "result": 278080.97},
+      {"year": 2022, "result": -6402742.36},
+      {"year": 2023, "result": -6524178.54},
+      {"year": 2024, "result": -4830643.06},
+      {"year": 2025, "result": -14762386.29}
+    ]
+  },
+  "account": {
+    "note": "account_2025: totals p. 6 and 35, organisations p. 16 and 33, deficit funding p. 36, reserve fund p. 38, receivables p. 43 and 44, state housing fund p. 50, kindergartens p. 9. No overdue payables: controller_2025 p. 13.",
+    "year": 2025,
+    "current_revenues": 91386125.79,
+    "current_expenses": 86785449.72,
+    "capital_revenues": 4099088.78,
+    "capital_expenses": 21481014.08,
+    "result_adjustment": -1981137.06,
+    "funded_by_loans": 12360912.58,
+    "funded_by_reserve": 2036450.96,
+    "funded_by_development_fee": 365022.75,
+    "organisations_count": 12,
+    "organisations_revenues": 3215643.28,
+    "organisations_expenses": 35046033.95,
+    "schools_expenses": 31486324.20,
+    "reserve_fund_start": 2132263.34,
+    "reserve_fund_end": 938872.99,
+    "overdue_receivables_previous": 3599614.96,
+    "overdue_receivables": 2952517.31,
+    "overdue_property_tax": 1692050.10,
+    "overdue_payables": 0,
+    "housing_fund_loans": 2821872.67,
+    "income_tax_change": -5252451,
+    "kindergarten_grant": 7874620
+  },
+  "approved_budget": {
+    "note": "Revenues and expenses including budgetary organisations and financial operations. budget_2026 p. 13.",
+    "year": 2026,
+    "total": 114074566
+  }
+}

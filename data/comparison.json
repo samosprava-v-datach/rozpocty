@@ -1,0 +1,94 @@
+{
+  "updated": "2026-12-28",
+  "prices": {
+    "2014": 67.24,
+    "2015": 67.01,
+    "2016": 66.69,
+    "2017": 67.61,
+    "2018": 69.33,
+    "2019": 71.25,
+    "2020": 72.68,
+    "2021": 74.73,
+    "2022": 83.8,
+    "2023": 93.0,
+    "2024": 95.93,
+    "2025": 100.0
+  },
+  "peers": {
+    "year": 2025,
+    "cities": [
+      {
+        "slug": "bratislava",
+        "name": "Bratislava",
+        "boroughs": true,
+        "debt": 232194583.28,
+        "cash": 57279270.84,
+        "revenues": 435407093.11,
+        "debt_pct": 53.3
+      },
+      {
+        "slug": "presov",
+        "name": "Prešov",
+        "boroughs": false,
+        "debt": 35773259.86,
+        "cash": 5782958.82,
+        "revenues": 89975129.0,
+        "debt_pct": 39.8
+      },
+      {
+        "slug": "trnava",
+        "name": "Trnava",
+        "boroughs": false,
+        "debt": 26912234.11,
+        "cash": 8273325.38,
+        "revenues": 68794083.9,
+        "debt_pct": 39.1
+      },
+      {
+        "slug": "trencin",
+        "name": "Trenčín",
+        "boroughs": false,
+        "debt": 17776823.1,
+        "cash": 8740503.45,
+        "revenues": 56810241.13,
+        "debt_pct": 31.3
+      },
+      {
+        "slug": "zilina",
+        "name": "Žilina",
+        "boroughs": false,
+        "debt": 24579945.65,
+        "cash": 8305000.63,
+        "revenues": 80399734.62,
+        "debt_pct": 30.6
+      },
+      {
+        "slug": "kosice",
+        "name": "Košice",
+        "boroughs": true,
+        "debt": 61571690.0,
+        "cash": 15458338.95,
+        "revenues": 230434959.5,
+        "debt_pct": 26.7
+      },
+      {
+        "slug": "banska-bystrica",
+        "name": "Banská Bystrica",
+        "boroughs": false,
+        "debt": 20126309.76,
+        "cash": 16038429.58,
+        "revenues": 75929891.47,
+        "debt_pct": 26.5
+      },
+      {
+        "slug": "nitra",
+        "name": "Nitra",
+        "boroughs": false,
+        "debt": 15556644.61,
+        "cash": 14039328.63,
+        "revenues": 85923896.88,
+        "debt_pct": 18.1
+      }
+    ]
+  }
+}
