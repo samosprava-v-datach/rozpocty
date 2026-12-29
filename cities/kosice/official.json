@@ -1,0 +1,99 @@
+{
+  "documents": {
+    "account_2025": {"title": "Záverečný účet mesta Košice za rok 2025", "url": "https://static.kosice.sk/s/a5f5eec044cfeaf806c58e91"},
+    "controller_2025": {"title": "Stanovisko hlavného kontrolóra k záverečnému účtu za rok 2025", "url": "https://static.kosice.sk/article/DqTZzIkZ5qDZW3Hq9dA/mz_xxxv_stanovisko_hk_k_navrhu_zu_za_rok_2025.pdf"},
+    "report_2025": {"title": "Výročná správa mesta Košice za rok 2025", "url": "https://static.kosice.sk/s/e84cb81a0bc06c2ad635d"},
+    "archive": {"title": "Záverečné účty a výročné správy mesta za roky 2014 až 2025", "url": "https://www.kosice.sk/obcan/programovy-rozpocet-mesta-kosice-zaverecny-ucet-a-vyrocna-sprava-archiv"},
+    "budget_2026": {"title": "Monitorovacia správa rozpočtu k 30. 6. 2026", "url": "https://static.kosice.sk/meeting/point/PQ37dxBUlkhO5u/O8gL9U9EHaWvdFBuUQ/e82UbT2UW6jgoeq/bod_15_monitorovacia_sprava_pr_k_30_6_2026.zip"}
+  },
+  "budget_years": {
+    "note": "Budget of the city with its budgetary organisations, in euros, without the 22 boroughs. Table 'Bilancia príjmov a výdavkov' in the closing account of each year (p. 3). income_tax and property_tax are items 110 (after the share of the boroughs) and 120, capital_grants item 320. fines: item 222 003 in part 9 of the closing accounts. Residents on 31 December: Statistical Office as quoted in the annual report of each year; the census of 2021 lowered the number. The controller quotes the residents of the previous year instead.",
+    "rows": [
+      {"year": 2014, "current_revenues": 130137074.84, "current_expenses": 124910818.81, "capital_revenues": 20358948.92, "capital_expenses": 13402647.95, "capital_grants": 4964123.56, "income_tax": 55838089.33, "property_tax": 20859512.85, "fines": 410938, "residents": 239464},
+      {"year": 2015, "current_revenues": 139763457.13, "current_expenses": 128242566.57, "capital_revenues": 61231721.15, "capital_expenses": 70857644.23, "capital_grants": 59003115.24, "income_tax": 63519279.94, "property_tax": 21025446.84, "fines": 457942, "residents": 239200},
+      {"year": 2016, "current_revenues": 148127423.63, "current_expenses": 134212517.69, "capital_revenues": 2535581.38, "capital_expenses": 13734797.92, "capital_grants": 942655.19, "income_tax": 72985745.56, "property_tax": 21451281.75, "fines": 346530, "residents": 239141},
+      {"year": 2017, "current_revenues": 154995432.86, "current_expenses": 138670185.43, "capital_revenues": 40662735.77, "capital_expenses": 54483600.45, "capital_grants": 35298210.09, "income_tax": 78893832.05, "property_tax": 20007414.83, "fines": 397154, "residents": 239095},
+      {"year": 2018, "current_revenues": 174048923.64, "current_expenses": 159729231.39, "capital_revenues": 36901676.24, "capital_expenses": 54712216.33, "capital_grants": 34873973.97, "income_tax": 89755694.05, "property_tax": 22482729.5, "fines": 1560127, "residents": 238757},
+      {"year": 2019, "current_revenues": 185952234.34, "current_expenses": 179740754.21, "capital_revenues": 23121355.51, "capital_expenses": 12257074.38, "capital_grants": 15440449.94, "income_tax": 98582552.02, "property_tax": 21592461.89, "fines": 293968, "residents": 238593},
+      {"year": 2020, "current_revenues": 196772642.49, "current_expenses": 190193544.15, "capital_revenues": 678778.36, "capital_expenses": 9196001.43, "capital_grants": 257064.1, "income_tax": 97217140.49, "property_tax": 26556595.87, "fines": 251482, "residents": 238138},
+      {"year": 2021, "current_revenues": 219243640.6, "current_expenses": 206223060.83, "capital_revenues": 3510206.69, "capital_expenses": 16330265.03, "capital_grants": 1549341.31, "income_tax": 100739850.51, "property_tax": 38189014.4, "fines": 358684, "residents": 227458},
+      {"year": 2022, "current_revenues": 224082583.1, "current_expenses": 226751071.1, "capital_revenues": 6879588.57, "capital_expenses": 22626629.62, "capital_grants": 5092312.08, "income_tax": 110133076.25, "property_tax": 33399315.07, "fines": 378700, "residents": 226212},
+      {"year": 2023, "current_revenues": 260482664.2, "current_expenses": 246697838.47, "capital_revenues": 12466028.24, "capital_expenses": 36808976.04, "capital_grants": 11237036.24, "income_tax": 116806931.16, "property_tax": 39278057.49, "fines": 794682, "residents": 225044},
+      {"year": 2024, "current_revenues": 279331082.05, "current_expenses": 262168470.85, "capital_revenues": 9984489.28, "capital_expenses": 16098787.25, "capital_grants": 9660404.2, "income_tax": 111101964.66, "property_tax": 50050626.71, "fines": 2666273, "residents": 223678},
+      {"year": 2025, "current_revenues": 295460101.16, "current_expenses": 279480325.11, "capital_revenues": 3738401.91, "capital_expenses": 26314584.16, "capital_grants": 3127209.85, "income_tax": 92842173.49, "property_tax": 49035484.72, "fines": 1707970, "residents": 222286}
+    ]
+  },
+  "statutory_debt": {
+    "note": "debt: part 13 of the closing account of each year. debt_pct: annual report of each year (2025: report_2025 p. 63), 2014 and 2017 calculated from the debt and the current revenues of the previous year (2013: 128617220.40), because the city did not publish them. other_loans: debt by law that the balance sheet does not have among bank loans and state loans. 2014 to 2020 loans of the State Housing Development Fund that the city counted, in 2014 to 2017 also a loan for shares of KOSIT and in 2014 5.7 million from the state; since 2024 the ČSOB loan for roads and pavements.",
+    "rows": [
+      {"year": 2014, "debt": 40008410.57, "debt_pct": 31.11, "other_loans": 7851077.36},
+      {"year": 2015, "debt": 49693820.94, "debt_pct": 38.18, "other_loans": 2230780.65},
+      {"year": 2016, "debt": 44983443.31, "debt_pct": 32.18, "other_loans": 2217089.94},
+      {"year": 2017, "debt": 39901657.83, "debt_pct": 26.94, "other_loans": 1922625.67},
+      {"year": 2018, "debt": 50267287.36, "debt_pct": 32.43, "other_loans": 2141498.05},
+      {"year": 2019, "debt": 31919022.67, "debt_pct": 18.34, "other_loans": 2791799.92},
+      {"year": 2020, "debt": 32733849.21, "debt_pct": 17.6, "other_loans": 2545270.21},
+      {"year": 2021, "debt": 51896069.0, "debt_pct": 26.37, "other_loans": 0},
+      {"year": 2022, "debt": 61350121.0, "debt_pct": 27.98, "other_loans": 0},
+      {"year": 2023, "debt": 61457193.92, "debt_pct": 27.43, "other_loans": 0},
+      {"year": 2024, "debt": 66579857.16, "debt_pct": 25.56, "other_loans": 6207948.16},
+      {"year": 2025, "debt": 67158843.36, "debt_pct": 24.0, "other_loans": 5587153.36}
+    ]
+  },
+  "account": {
+    "note": "account_2025: financing p. 3, reserve fund p. 11; part 8 p. 5 fines and parking; part 9 p. 1 income tax of the boroughs, p. 7 public transport; part 13 loans. Parking and boroughs of 2024: part 9 of the closing account 2024. controller_2025: grants for education p. 7. report_2025: overdue receivables p. 52, payables p. 53.",
+    "year": 2025,
+    "loans_received": 8000000,
+    "principal_paid": 7047794.12,
+    "funds_used": 6557214,
+    "previous_years_money": 12766403.97,
+    "road_loan": 5587153.36,
+    "housing_fund_loans": 1588265.99,
+    "income_tax_boroughs": 15759940,
+    "education_grant_change": 27900000,
+    "transport_subsidy": 34337928,
+    "parking": 4216032,
+    "parking_previous": 3549851,
+    "reserve_fund_start": 2077796.78,
+    "reserve_fund_end": 1985080.27,
+    "overdue_receivables": 15202741,
+    "overdue_receivables_previous": 16834031,
+    "overdue_payables": 0
+  },
+  "budget": {
+    "note": "budget_2026: part 'PR čerpanie', p. 1 to 13, tram track p. 7; debt p. 2 of the text part. Principal: 2161733 of long-term loans and 4000000 of the revolving loan. Change it when the city publishes a newer report.",
+    "year": 2026,
+    "until": "2026-06-30",
+    "loans_received": 12000000,
+    "principal_paid": 6161733,
+    "debt": 77935054.96,
+    "debt_pct": 26.4,
+    "tram_track": 15540273,
+    "revenues": {
+      "current": {"approved": 286082599, "amended": 300021420, "executed": 165964634},
+      "capital": {"approved": 119868899, "amended": 120030513, "executed": 3038783},
+      "financial": {"approved": 31570377, "amended": 38065416, "executed": 23610591}
+    },
+    "expenses": {
+      "current": {"approved": 275337487, "amended": 297391682, "executed": 137929169},
+      "capital": {"approved": 143439276, "amended": 143882183, "executed": 23959135},
+      "financial": {"approved": 16745112, "amended": 14843484, "executed": 7683725}
+    },
+    "totals": {
+      "revenues": {"approved": 437521875, "amended": 458117349, "executed": 192614008},
+      "expenses": {"approved": 435521875, "amended": 456117349, "executed": 169572029}
+    },
+    "programs": [
+      {"code": 1, "name": "Sociálne mesto", "current": {"approved": 14003538, "amended": 14179262, "executed": 5257726}, "capital": {"approved": 3350000, "amended": 3388979, "executed": 126465}},
+      {"code": 2, "name": "Mesto kultúry a športu", "current": {"approved": 11338000, "amended": 11545261, "executed": 5699087}, "capital": {"approved": 1660000, "amended": 1660000, "executed": 1251789}},
+      {"code": 3, "name": "Zelené mesto", "current": {"approved": 30481854, "amended": 33258389, "executed": 15171494}, "capital": {"approved": 5309374, "amended": 5600829, "executed": 62422}},
+      {"code": 4, "name": "Vzdelávanie", "current": {"approved": 124090000, "amended": 140919469, "executed": 62940899}, "capital": {"approved": 10997201, "amended": 11119836, "executed": 604429}},
+      {"code": 5, "name": "Doprava", "current": {"approved": 47749345, "amended": 49781431, "executed": 25620414}, "capital": {"approved": 95565204, "amended": 95768402, "executed": 17437616}},
+      {"code": 6, "name": "Bezpečnosť", "current": {"approved": 15776000, "amended": 15776000, "executed": 7712965}, "capital": {"approved": 3210000, "amended": 3210000, "executed": 172101}},
+      {"code": 7, "name": "Ostatné služby", "current": {"approved": 62800, "amended": 62800, "executed": 45532}, "capital": {"approved": 1530000, "amended": 1807140, "executed": 1777140}},
+      {"code": 8, "name": "Plánovanie, manažment a kontrola", "current": {"approved": 3023357, "amended": 3043107, "executed": 922721}, "capital": {"approved": 16452386, "amended": 16454886, "executed": 1734046}},
+      {"code": 9, "name": "Interné služby", "current": {"approved": 8986093, "amended": 8999463, "executed": 4296815}, "capital": {"approved": 5315111, "amended": 4822111, "executed": 766559}},
+      {"code": 10, "name": "Podporná činnosť", "current": {"approved": 19826500, "amended": 19826500, "executed": 10261516}, "capital": {"approved": 50000, "amended": 50000, "executed": 26568}}
+    ]
+  }
+}

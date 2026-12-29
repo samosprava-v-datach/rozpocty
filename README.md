@@ -2,7 +2,7 @@
 
 Pages about the budget, debt and accounts of Slovak cities, one for every city, and an
 overview that compares the regional capitals. All of them from official records.
-So far Trnava and Bratislava.
+So far Trnava, Bratislava and Košice.
 
 You need Python 3.11 or newer and no third-party packages.
 
@@ -26,9 +26,11 @@ When a city fails, its last valid `finance.json` stays and the other cities go o
 | `cities/<city>/page.py` | settings and sentences that are true for this city only |
 | `common/register.py` | statements from the [register](https://www.registeruz.sk/), the same for every city |
 | `common/checks.py` | checks that every city must pass |
+| `common/official.py` | budget of the current year typed in from PDF documents |
 | `common/texts.py` | texts that are true for any city |
 | `common/charts.py` | number formats, charts and tables |
 | `compare.py` | compares the regional capitals and loads inflation, writes `data/comparison.json` |
+| `data/official.json` | debt ratio by law of the regional capitals, typed in from a report of the Supreme Audit Office |
 | `build.py` | draws all pages |
 
 ## Add a city
@@ -50,11 +52,13 @@ The links between the pages and the overview are made by `build.py`.
 
 - **Debt.** Trnava shows bank loans. Bratislava shows the debt by law, which includes
   repayable aid from the state and leaves out a loan of the National Development Fund II.
+  Košice shows it too. It includes a loan for roads that the balance sheet does not have among
+  bank loans, so it is higher than in the comparison of cities.
 - **Provisions.** Bratislava cancels and creates them again every year, which adds the same
   money to revenues and expenses. Its page leaves them out (`without_provisions`). The
   comparison of cities leaves them out for all.
 - **Budget.** The portal of Trnava shows the city without its schools. The documents of
-  Bratislava include them.
+  Bratislava and Košice include them.
 - **Boroughs.** Bratislava and Košice have boroughs with their own accounts. The page of
   Trnava does not compare it with them.
 

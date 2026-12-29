@@ -95,7 +95,10 @@
       "capital": {"approved": 136232625, "amended": 155202038, "executed": 68095210.97},
       "financial": {"approved": 20567918, "amended": 20574744, "executed": 14643278.59}
     },
-    "totals": {"approved": 760472523, "amended": 789764839, "revenues_executed": 517012255.43, "expenses_executed": 514801948.35},
+    "totals": {
+      "revenues": {"approved": 760472523, "amended": 789764839, "executed": 517012255.43},
+      "expenses": {"approved": 760472523, "amended": 789764839, "executed": 514801948.35}
+    },
     "programs": [
       {"code": 1, "name": "Mobilita a verejná doprava", "current": {"approved": 124883137, "amended": 124928260, "executed": 88486704.3}, "capital": {"approved": 3983180, "amended": 6025609, "executed": 98680.27}},
       {"code": 2, "name": "Verejná infraštruktúra", "current": {"approved": 42362662, "amended": 44678479, "executed": 26350056.14}, "capital": {"approved": 110729507, "amended": 121165369, "executed": 59798458.75}},

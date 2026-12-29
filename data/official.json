@@ -1,0 +1,19 @@
+{
+  "legal_debt": {
+    "note": "Debt by law as a percentage of the current revenues of the previous year. Table 4 on p. 9. Change it together with the year when the office publishes newer figures.",
+    "title": "Kontrola hospodárenia krajských miest, NKÚ SR",
+    "url": "https://www.nku.gov.sk/documents/d/nku/kontrola-hospodarenia-krajskych-miest-pdf",
+    "place": "tabuľka č. 4, s. 9",
+    "year": 2025,
+    "pct": {
+      "bratislava": 45.9,
+      "kosice": 24.0,
+      "trnava": 31.2,
+      "nitra": 13.5,
+      "trencin": 23.6,
+      "zilina": 22.3,
+      "banska-bystrica": 20.4,
+      "presov": 31.4
+    }
+  }
+}

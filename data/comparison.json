@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "prices": {
     "2014": 67.24,
     "2015": 67.01,
@@ -24,7 +24,8 @@
         "debt": 232194583.28,
         "cash": 57279270.84,
         "revenues": 435407093.11,
-        "debt_pct": 53.3
+        "debt_pct": 53.3,
+        "legal_pct": 45.9
       },
       {
         "slug": "presov",
@@ -33,7 +34,8 @@
         "debt": 35773259.86,
         "cash": 5782958.82,
         "revenues": 89975129.0,
-        "debt_pct": 39.8
+        "debt_pct": 39.8,
+        "legal_pct": 31.4
       },
       {
         "slug": "trnava",
@@ -42,7 +44,8 @@
         "debt": 26912234.11,
         "cash": 8273325.38,
         "revenues": 68794083.9,
-        "debt_pct": 39.1
+        "debt_pct": 39.1,
+        "legal_pct": 31.2
       },
       {
         "slug": "trencin",
@@ -51,7 +54,8 @@
         "debt": 17776823.1,
         "cash": 8740503.45,
         "revenues": 56810241.13,
-        "debt_pct": 31.3
+        "debt_pct": 31.3,
+        "legal_pct": 23.6
       },
       {
         "slug": "zilina",
@@ -60,7 +64,8 @@
         "debt": 24579945.65,
         "cash": 8305000.63,
         "revenues": 80399734.62,
-        "debt_pct": 30.6
+        "debt_pct": 30.6,
+        "legal_pct": 22.3
       },
       {
         "slug": "kosice",
@@ -69,7 +74,8 @@
         "debt": 61571690.0,
         "cash": 15458338.95,
         "revenues": 230434959.5,
-        "debt_pct": 26.7
+        "debt_pct": 26.7,
+        "legal_pct": 24.0
       },
       {
         "slug": "banska-bystrica",
@@ -78,7 +84,8 @@
         "debt": 20126309.76,
         "cash": 16038429.58,
         "revenues": 75929891.47,
-        "debt_pct": 26.5
+        "debt_pct": 26.5,
+        "legal_pct": 20.4
       },
       {
         "slug": "nitra",
@@ -87,8 +94,14 @@
         "debt": 15556644.61,
         "cash": 14039328.63,
         "revenues": 85923896.88,
-        "debt_pct": 18.1
+        "debt_pct": 18.1,
+        "legal_pct": 13.5
       }
-    ]
+    ],
+    "legal_source": {
+      "title": "Kontrola hospodárenia krajských miest, NKÚ SR",
+      "url": "https://www.nku.gov.sk/documents/d/nku/kontrola-hospodarenia-krajskych-miest-pdf",
+      "place": "tabuľka č. 4, s. 9"
+    }
   }
 }

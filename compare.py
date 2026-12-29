@@ -72,9 +72,21 @@ def load_cities(stored: bool) -> dict:
     return {"year": year, "cities": sorted(rows, key=lambda r: -r["debt_pct"])}
 
 
+def add_legal_debt(peers: dict, legal: dict) -> None:
+    """The debt ratio by law, typed in from a PDF. Left out when it is from another year than the statements."""
+    if legal["year"] != peers["year"]:
+        return
+    if legal["pct"].keys() != {c["slug"] for c in peers["cities"]}:
+        raise Rejected("data/official.json: legal_debt does not have the same cities")
+    for city in peers["cities"]:
+        city["legal_pct"] = legal["pct"][city["slug"]]
+    peers["legal_source"] = {k: legal[k] for k in ("title", "url", "place")}
+
+
 def main() -> None:
     args = register.arguments(__doc__)
     peers = load_cities(args.stored)
+    add_legal_debt(peers, json.loads((register.ROOT / "data" / "official.json").read_text(encoding="utf-8"))["legal_debt"])
     prices = load_prices(args.stored)
     register.write_json(
         register.ROOT / "data" / "comparison.json", {"updated": date.today().isoformat(), "prices": prices, "peers": peers}

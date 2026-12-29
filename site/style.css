@@ -63,6 +63,8 @@ p { max-width: 68ch; margin-bottom: 12px; }
 .bars .sub { display: block; color: var(--muted); font-size: 14px; font-weight: 400; }
 .track { height: 20px; background: var(--t7); position: relative; }
 .track i { display: block; height: 100%; background: var(--fill, var(--brand)); }
+.track.two { height: 28px; }
+.track.two i { height: 50%; }
 
 .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 44px; margin-top: 28px; }
 .split h3 { margin-top: 0; }

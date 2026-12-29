@@ -9,9 +9,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import build  # noqa: E402
+import compare  # noqa: E402
 from cities.bratislava import collect as bratislava  # noqa: E402
+from cities.kosice import collect as kosice  # noqa: E402
 from cities.trnava import collect as trnava  # noqa: E402
-from common import checks, register  # noqa: E402
+from common import checks, official as typed, register  # noqa: E402
 
 COMPARISON = build.load(ROOT / "data" / "comparison.json")
 
@@ -35,6 +37,13 @@ class EveryCity(unittest.TestCase):
                 row = rows[COMPARISON["peers"]["year"]]
                 self.assertAlmostEqual(row["bank_loans"] + row["state_loans"], peers[module.CITY.slug]["debt"], places=1)
 
+    def test_legal_ratio_on_the_overview_agrees_with_the_page(self) -> None:
+        peers = {c["slug"]: c for c in COMPARISON["peers"]["cities"]}
+        for folder, module in build.city_modules().items():
+            with self.subTest(city=folder.name):
+                limits = {r["year"]: r["debt_pct"] for r in build.load(folder / "finance.json")["limits"]}
+                self.assertAlmostEqual(limits[COMPARISON["peers"]["year"]], peers[module.CITY.slug]["legal_pct"], delta=0.051)
+
     def test_invalid_data_do_not_replace_the_last_valid_file(self) -> None:
         finance, _ = city("trnava")
         finance["individual"][-1]["revenues"] += 1000
@@ -56,6 +65,7 @@ class Pages(unittest.TestCase):
     def test_main_figures(self) -> None:
         expected = {
             "bratislava": ("232,2\u00a0mil.", "45,91\u00a0%", "457,6\u00a0mil.", "Dopravný podnik Bratislava", "../trnava/"),
+            "kosice": ("67,2\u00a0mil.", "24,00\u00a0%", "92,2\u00a0mil.", "Dopravný podnik mesta Košice", "../bratislava/"),
             "trnava": ("26,9\u00a0mil.", "31,19\u00a0%", "STEFE Trnava, s. r. o.", "Revitalizácia verejných priestranstiev", "../bratislava/"),
         }
         modules = {m.CITY.slug: m for m in build.city_modules().values()}
@@ -76,6 +86,14 @@ class Pages(unittest.TestCase):
         for heading in ("Plnenie rozpočtu", "Prebytok alebo schodok", "Organizácia alebo firma"):
             self.assertNotIn(heading, html)
         self.assertNotIn("None", html)
+
+    def test_overview_leaves_out_legal_ratios_of_another_year(self) -> None:
+        legal = build.load(ROOT / "data" / "official.json")["legal_debt"]
+        self.assertIn("Ukazovateľ podľa zákona", build.render_overview(COMPARISON, []))
+        cities = [{k: v for k, v in c.items() if k != "legal_pct"} for c in COMPARISON["peers"]["cities"]]
+        newer = {**COMPARISON, "peers": {"year": legal["year"] + 1, "cities": cities}}
+        compare.add_legal_debt(newer["peers"], legal)
+        self.assertNotIn("Ukazovateľ podľa zákona", build.render_overview(newer, []))
 
     def test_misspelled_text_is_reported(self) -> None:
         finance, official = city("trnava")
@@ -106,7 +124,32 @@ class Bratislava(unittest.TestCase):
     def test_program_that_does_not_add_up_is_rejected(self) -> None:
         self.official["budget"]["programs"][0]["capital"]["executed"] += 1000
         with self.assertRaises(checks.Rejected):
-            bratislava.build_budget(self.official)
+            typed.build_budget(self.official)
+
+
+class Kosice(unittest.TestCase):
+    def setUp(self) -> None:
+        self.finance, self.official = city("kosice")
+
+    def test_loans_of_controlled_companies_explain_the_consolidated_loans(self) -> None:
+        own, group = self.finance["individual"][-1], self.finance["consolidated"][-1]
+        companies = sum(e["bank_loans"] for e in self.finance["entities"] if e["name"] != "NTC Košice, a. s.")
+        self.assertAlmostEqual(own["bank_loans"] + companies, group["bank_loans"], delta=100)
+
+    def test_wrong_debt_or_ratio_is_rejected(self) -> None:
+        kosice.check_official(self.official, self.finance["individual"])
+        for field, value in (("debt_pct", 25.0), ("other_loans", 0)):
+            wrong = copy.deepcopy(self.official)
+            wrong["statutory_debt"]["rows"][-1][field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(checks.Rejected, "2025"):
+                kosice.check_official(wrong, self.finance["individual"])
+
+    def test_budget_with_a_planned_surplus_has_own_totals_for_each_side(self) -> None:
+        budget = typed.build_budget(self.official)
+        self.assertEqual(budget["revenues"]["total"]["approved"] - budget["expenses"]["total"]["approved"], 2_000_000)
+        self.official["budget"]["totals"]["expenses"]["approved"] += 2_000_000
+        with self.assertRaises(checks.Rejected):
+            typed.build_budget(self.official)
 
 
 class Trnava(unittest.TestCase):

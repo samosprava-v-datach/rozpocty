@@ -70,12 +70,29 @@ def frame(title: str, description: str, body: str, sources: str, links: str, roo
 
 def peer_bars(peers: list[dict], own: str, pages: dict[str, str]) -> str:
     """Debt of the cities as a share of their revenues. pages: slug and link of cities with a page."""
+    link = peer_link(pages)
     top = peers[0]["debt_pct"]
-    name = lambda c: f"<a href=\"{pages[c['slug']]}\">{escape(c['name'])}</a>" if c["slug"] in pages else escape(c["name"])
     return "<ul class=\"bars\">" + "".join(
-        f"<li><span>{name(c)}<span class=\"sub\">na účtoch {eur_m(c['cash'], 1)}</span></span>"
+        f"<li><span>{link(c)}<span class=\"sub\">na účtoch {eur_m(c['cash'], 1)}</span></span>"
         f"<span class=\"track\"><i class=\"{'a' if c['slug'] == own else 'b'}\" style=\"width:{c['debt_pct'] / top * 100:.1f}%\"></i></span>"
         f"<b>{fmt_pct(c['debt_pct'], 1)}<span class=\"sub\">{eur_m(c['debt'], 1)}</span></b></li>"
+        for c in peers
+    ) + "</ul>"
+
+
+def peer_link(pages: dict[str, str]):
+    return lambda c: f"<a href=\"{pages[c['slug']]}\">{escape(c['name'])}</a>" if c["slug"] in pages else escape(c["name"])
+
+
+def legal_bars(peers: list[dict], pages: dict[str, str]) -> str:
+    """Two bars for every city on one scale: debt as a share of revenues and the ratio by law."""
+    top = max(max(c["debt_pct"], c["legal_pct"]) for c in peers)
+    link = peer_link(pages)
+    return key(("a", "dlh k ročným výnosom"), ("b", "ukazovateľ podľa zákona")) + "<ul class=\"bars\">" + "".join(
+        f"<li><span>{link(c)}<span class=\"sub\">dlh {eur_m(c['debt'], 1)}, na účtoch {eur_m(c['cash'], 1)}</span></span>"
+        f"<span class=\"track two\"><i class=\"a\" style=\"width:{c['debt_pct'] / top * 100:.1f}%\"></i>"
+        f"<i class=\"b\" style=\"width:{c['legal_pct'] / top * 100:.1f}%\"></i></span>"
+        f"<b>{fmt_pct(c['debt_pct'], 1)}<span class=\"sub\">podľa zákona {fmt_pct(c['legal_pct'], 1)}</span></b></li>"
         for c in peers
     ) + "</ul>"
 
@@ -487,10 +504,20 @@ def render_overview(comparison: dict, cities: list[tuple[City, dict]]) -> str:
         f"({eur(last['debt_per_capita'])} na obyvateľa)</dt><dd>{eur_m(last['debt'], 1)}</dd></div>"
         for city, last in ((city, finance["individual"][-1]) for city, finance in cities)
     )
+    legal = comparison["peers"].get("legal_source")
+    legal_cell = lambda c: f"<td>{fmt_pct(c['legal_pct'], 1)}</td>" if legal else ""
     rows = "".join(
         f"<tr><th scope=\"row\">{escape(c['name'])}</th><td>{eur(c['debt'])}</td><td>{eur(c['revenues'])}</td>"
-        f"<td>{fmt_pct(c['debt_pct'], 1)}</td><td>{eur(c['cash'])}</td></tr>"
+        f"<td>{fmt_pct(c['debt_pct'], 1)}</td>{legal_cell(c)}<td>{eur(c['cash'])}</td></tr>"
         for c in peers
+    )
+    head = ["Mesto", "Dlh", "Výnosy", "Dlh k výnosom", *(["Ukazovateľ podľa zákona"] if legal else []), "Peniaze na účtoch"]
+    legal_note = (
+        f"<p class=\"note\">Ukazovateľ podľa zákona porovnáva dlh s bežnými príjmami predchádzajúceho roka, do ktorých patria aj štátne "
+        f"peniaze na školy. Zákon dovoľuje najviac 60 %. Mestá sú v grafe zoradené podľa dlhu k výnosom, podľa zákonného ukazovateľa by bolo ich poradie iné. "
+        f"Zdroj: <a href=\"{escape(legal['url'])}\" target=\"_blank\" rel=\"noopener\">{escape(legal['title'])}</a> ({legal['place']}).</p>"
+        if legal
+        else ""
     )
     body = f"""<div class="wrap intro">
 <h1>Koľko dlhujú krajské mestá</h1>
@@ -500,9 +527,10 @@ def render_overview(comparison: dict, cities: list[tuple[City, dict]]) -> str:
 
 <section>
 <h2>Dlh miest v pomere k ich výnosom ({year})</h2>
-{peer_bars(peers, "", pages)}
-<p class="note">Dlh sú bankové úvery a pôžičky od štátu na konci roka {year}. Porovnávame ho s výnosmi mesta za celý rok, bez rezerv a opravných položiek. Nie je to ukazovateľ podľa zákona. Bratislava a Košice odovzdávajú časť daní mestským častiam, ktorých výnosy ani dlhy v grafe nie sú, preto sa s ostatnými mestami dajú porovnať iba približne.</p>
-{scroll_table(["Mesto", "Dlh", "Výnosy", "Dlh k výnosom", "Peniaze na účtoch"], rows)}
+{legal_bars(peers, pages) if legal else peer_bars(peers, "", pages)}
+<p class="note">Dlh sú bankové úvery a pôžičky od štátu na konci roka {year}. Porovnávame ho s výnosmi mesta za celý rok, bez rezerv a opravných položiek.{"" if legal else " Nie je to ukazovateľ podľa zákona."} Bratislava a Košice odovzdávajú časť daní mestským častiam, ktorých výnosy ani dlhy v grafe nie sú, preto sa s ostatnými mestami dajú porovnať iba približne. Na stránke Košíc uvádzame vyšší dlh, lebo podľa zákona doň patrí aj úver na opravu ciest, ktorý v súvahe nie je medzi bankovými úvermi.</p>
+{legal_note}
+{scroll_table(head, rows)}
 </section>
 
 <section id="metodika" class="text">
