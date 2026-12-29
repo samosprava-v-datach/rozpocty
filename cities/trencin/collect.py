@@ -69,8 +69,19 @@ def check_official(official: dict, indiv: list[dict]) -> None:
         close(f"official.json: debt {year} and the balance sheet", row["debt"], loans, 1)
         # The city rounded the ratio of 2021 to one decimal place
         close(f"official.json: debt ratio {year}", row["debt_pct"], row["debt"] / base[year - 1] * 100, 0.05)
-    if official["account"]["year"] != max(by_year):
+    account, now = official["account"], official["budget"]
+    if account["year"] != max(by_year):
         raise Rejected("official.json: account is not from the last year")
+    # The city does not count the loans of the Environmental Fund and the housing fund in its debt by law
+    before, last = (r["debt"] for r in debt["rows"][-2:])
+    borrowed = account["loans_received"] - account["environmental_fund_loan"]
+    paid = account["principal_paid"] - account["housing_fund_paid"]
+    close(f"official.json: loans and repayments {account['year']}", before + borrowed - paid, last, 2)
+    # The debt in the half-year report is printed in millions with two decimal places
+    paid = now["principal_paid"] - now["housing_fund_paid"]
+    close(f"official.json: loans and repayments {now['year']}", last + now["loans_received"] - paid, now["debt"], 5000)
+    fund = account["reserve_fund_start"] + account["reserve_fund_added"] - account["reserve_fund_used"]
+    close(f"official.json: reserve fund {account['year']}", fund, account["reserve_fund_end"], 1)
 
 
 def main() -> None:

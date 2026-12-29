@@ -63,10 +63,11 @@
     ]
   },
   "account": {
-    "note": "account_2025: total liabilities p. 5, reserve fund p. 8, stadium p. 11, Hviezdoslavova street p. 12, public transport p. 11, parking p. 27 (2024: account_2024 p. 27). controller_2025: loans received and money of previous years p. 10, housing fund loans and the loan of the Environmental Fund p. 11, overdue receivables and allowances p. 10. principal_paid: loans_2025, table 14, p. 15. notes_2025: overdue payables p. 18, change of the revenues from sold property p. 23. notes_2024: overdue receivables of 2024 p. 16.",
+    "note": "account_2025: total liabilities p. 5, reserve fund p. 8, housing_fund_paid (principal of the State Housing Development Fund, part of principal_paid) p. 9, stadium p. 11, Hviezdoslavova street p. 12, public transport p. 11, parking p. 27 (2024: account_2024 p. 27). controller_2025: loans received and money of previous years p. 10, housing fund loans and the loan of the Environmental Fund p. 11 (notes_2025 p. 19 says that it was drawn in 2025, account_2025 prints 2026 on p. 5 and 6 and 2025 on p. 9 and 17), overdue receivables and allowances p. 10. principal_paid: loans_2025, table 14, p. 15. notes_2025: overdue payables p. 18, change of the revenues from sold property p. 23. notes_2024: overdue receivables of 2024 p. 16.",
     "year": 2025,
     "loans_received": 10123948,
     "principal_paid": 2597571.28,
+    "housing_fund_paid": 105278,
     "reserve_fund_used": 7627894,
     "previous_years_money": 2633764,
     "housing_fund_loans": 2096159.69,
@@ -78,6 +79,7 @@
     "parking": 2648199,
     "parking_previous": 2507064,
     "reserve_fund_start": 6623161,
+    "reserve_fund_added": 4587261,
     "reserve_fund_end": 3582528,
     "court_ruling": 1389644,
     "overdue_receivables": 3721701.32,
@@ -92,6 +94,7 @@
     "until": "2026-06-30",
     "loans_received": 3458048,
     "principal_paid": 1423625,
+    "housing_fund_paid": 53429,
     "debt": 19860000,
     "debt_pct": 25.27,
     "fiesta": 1949851,
