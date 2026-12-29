@@ -65,15 +65,18 @@
     ]
   },
   "earlier_years": {
-    "note": "PDF pages. supplier_loans: invoices for road repairs that the banks bought from the builders, account_2015 p. 135 and account_2016 p. 136; in 2014 and 2015 the city kept them among other liabilities and did not count them as debt (controller_2015 p. 4), since 2016 they are among bank loans. state_aid_2020_2022: account_2022 p. 172. bridge_loan_2023: account_2023 p. 67. creative_centre_2023: account_2023 p. 19, current and capital expenses. capital_grants_all: category 300 of the capital revenues with foreign grants, report_2015 p. 49, report_2016 p. 53. controller_ratio_2015: controller_2015 p. 4, debt with supplier loans as a share of the current revenues of 2015. controller_ratio_2018: controller_2018 p. 5.",
+    "note": "PDF pages. supplier_loans: invoices for road repairs that the banks bought from the builders, account_2015 p. 135 and account_2016 p. 136; in 2014 and 2015 the city kept them among other liabilities and did not count them as debt (controller_2015 p. 4), since 2016 they are among bank loans; the rest at the end of 2023 is in account_2023 p. 67 and was repaid in 2024 (account_2024 p. 86). state_aid_2020_2022: account_2022 p. 172. bridge_loan_2023: account_2023 p. 67. creative_centre_2023: account_2023 p. 19, current and capital expenses. Capital grants that item 320 of the city leaves out: foreign_capital_grants item 332, account_2015 p. 35, account_2016 p. 36; school_capital_grants grants of the budgetary organisations, report_2022 p. 57, account_2024 p. 8. In the other years since 2015 category 300 of the capital revenues equals item 320. controller_ratio_2015: controller_2015 p. 4, debt with supplier loans as a share of the current revenues of 2015. controller_ratio_2018: controller_2018 p. 5.",
     "supplier_loans_2014": 7964687.08,
     "supplier_loans_2015": 8368648.54,
     "supplier_loans_2016": 7385474.02,
     "state_aid_2020_2022": 1834157.0,
     "bridge_loan_2023": 9882132.42,
     "creative_centre_2023": 12154521,
-    "capital_grants_all_2015": 4554855.9,
-    "capital_grants_all_2016": 1201768.74,
+    "supplier_loans_2023": 574065.22,
+    "foreign_capital_grants_2015": 456262,
+    "foreign_capital_grants_2016": 437771,
+    "school_capital_grants_2022": 5027.4,
+    "school_capital_grants_2024": 2000.0,
     "controller_ratio_2015": 49,
     "controller_ratio_2018": 26.84
   },
