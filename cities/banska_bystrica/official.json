@@ -1,0 +1,138 @@
+{
+  "documents": {
+    "account_2025": {"title": "Záverečný účet mesta za rok 2025", "url": "https://cdn.banskabystrica.sk/2026/06/Zaverecny-ucet-mesta-Banska-Bystrica-za-rok-2025.zip"},
+    "report_2025": {"title": "Výročná správa mesta za rok 2025", "url": "https://egov.banskabystrica.sk/FileOutputHttpHandler.ashx?arguments=COhPkZMzSX1L5uss4QD94%2fdzoaPnjHyiWfK0A3CfOtqd0HmB%2bzqcxSd4nLJ%2bI7V%2f%2bDIT9nbJpcML5Hf4zRYVJnVMNm4IjWqlWw%3d%3d"},
+    "audit_protocol": {"title": "Protokol NKÚ o kontrole mesta", "url": "https://egov.banskabystrica.sk/FileOutputHttpHandler.ashx?arguments=CNpZBHBSW78oZTX%2b%2fNQdasuK51B%2bfi2WNUFkBg%2bQTcKVUH7MYw7Tomw7W0wl2DRPOFYH%2bvbFEAjG%2fOK7RavID%2bWjdH4VCzD9kg%3d%3d"},
+    "audit_report": {"title": "Správa NKÚ o krajských mestách", "url": "https://www.nku.gov.sk/documents/d/nku/kontrola-hospodarenia-krajskych-miest-pdf"},
+    "controller_2025": {"title": "Stanovisko hlavného kontrolóra k záverečnému účtu za rok 2025", "url": "https://egov.banskabystrica.sk/FileOutputHttpHandler.ashx?arguments=CGPEG5j435wJDUq%2f7Asw%2bGdqkWuBZiMSl9RtdiVzfMaBOMFcAJuWn8qkNs%2bhPoYjcRexKHBNnevD9NoXyO3tohct8HRIrQMqDA%3d%3d"},
+    "budget_2026": {"title": "Monitorovacia správa o plnení rozpočtu za I. polrok 2026", "url": "https://egov.banskabystrica.sk/FileOutputHttpHandler.ashx?arguments=CHQH0XpRWx3yuOGJ20RgLzdjr4ACaFGDnEWiRmrJTnx1N9%2bXhCXWUy0lpCV%2fak67A4%2f3SDqu%2bbEpsvseohuQ%2fnPhH579gc%2fw2Q%3d%3d"},
+    "archive": {"title": "Záverečné účty mesta za roky 2018 až 2025", "url": "https://www.banskabystrica.sk/dokumenty-mesta/zaverecne-ucty-mesta-banska-bystrica/"},
+    "archive_old": {"title": "Záverečné účty mesta za roky 2014 až 2017", "url": "http://mesto.banskabystrica.sk/index.php?id_menu=24210"},
+    "residents": {"title": "Stav trvale bývajúceho obyvateľstva k 31. 12., Štatistický úrad SR", "url": "https://statdata.statistics.sk/public/api/dc/opendata/cube/dataset/om7012rr/rows/e_nuts15,SOURCE_ORDER,SK0321508438/columns/e_year,SOURCE_ORDER,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025/context/e_sex,SOURCE_ORDER,TOTAL~e_indic,SOURCE_ORDER,U_OM_0005~e_unit,SOURCE_ORDER,UNIT_PERS?lang=SK&type=CSV"},
+    "account_2014": {"title": "Záverečný účet mesta za rok 2014", "url": "http://mesto.banskabystrica.sk/download_file_f.php?id=595352"},
+    "account_2015": {"title": "Záverečný účet mesta za rok 2015", "url": "http://mesto.banskabystrica.sk/download_file_f.php?id=694663"},
+    "account_2016": {"title": "Záverečný účet mesta za rok 2016", "url": "http://mesto.banskabystrica.sk/download_file_f.php?id=824747"},
+    "account_2017": {"title": "Záverečný účet mesta za rok 2017", "url": "http://mesto.banskabystrica.sk/download_file_f.php?id=964697"},
+    "account_2018": {"title": "Záverečný účet mesta za rok 2018", "url": "https://cdn.banskabystrica.sk/2019/06/Z%C3%A1vere%C4%8Dn%C3%BD-%C3%BA%C4%8Det-Mesta-Bansk%C3%A1-Bystrica-za-rok-2018.zip"},
+    "account_2019": {"title": "Záverečný účet mesta za rok 2019", "url": "https://cdn.banskabystrica.sk/2020/07/Z%C3%A1vere%C4%8Dn%C3%BD-%C3%BA%C4%8Det-Mesta-Bansk%C3%A1-Bystrica-za-rok-2019.zip"},
+    "account_2020": {"title": "Záverečný účet mesta za rok 2020", "url": "https://cdn.banskabystrica.sk/2021/05/Z%C3%A1vere%C4%8Dn%C3%BD-%C3%BA%C4%8Det-Mesta-Bansk%C3%A1-Bystrica-za-rok-2020.zip"},
+    "account_2021": {"title": "Záverečný účet mesta za rok 2021", "url": "https://cdn.banskabystrica.sk/2022/05/Zaverecny-ucet-Mesta-Banska-Bystrica-za-rok-2021.zip"},
+    "account_2022": {"title": "Záverečný účet mesta za rok 2022", "url": "https://cdn.banskabystrica.sk/2023/05/Zaverecny-ucet-Mesta-Banska-Bystrica-za-rok-2022.zip"},
+    "account_2023": {"title": "Záverečný účet mesta za rok 2023", "url": "https://cdn.banskabystrica.sk/2024/04/Zaverecny-ucet-Mesta-Banska-Bystrica-za-rok-2023.zip"},
+    "account_2024": {"title": "Záverečný účet mesta za rok 2024", "url": "https://cdn.banskabystrica.sk/2025/05/Zaverecny-ucet-Mesta-Banska-Bystrica-za-rok-2024.zip"}
+  },
+  "budget_years": {
+    "note": "Budget of the city with its budgetary organisations (schools), in euros. The PDF 'Úvodná správa' (introductory report) of the closing account of each year (account_2014 to account_2025), page numbers printed and in a PDF viewer are the same. Revenues and expenses: table 1 (2014 and 2015 p. 3, 2016 to 2025 p. 2). income_tax: item 110 (only 111), property_tax: item 120 (only 121), table of tax revenues (2014 and 2015 p. 4, others p. 3). fines: item 222 'Pokuty, penále a iné sankcie' (2014, 2015 and 2020 p. 7, others p. 6). capital_grants: item 320 'Tuzemské kapitálové granty a transfery' (2014, 2015, 2017, 2022 p. 9, 2020 p. 11, 2025 p. 8, others p. 10); in 2020 it leaves out 39100 of foreign grants (item 330). From 2018 the revenues include school meals and the business activity of the city, which were outside the budget before (account_2018 p. 7). Residents on 31 December: document 'residents'; the census of 2021 broke the series.",
+    "rows": [
+      {"year": 2014, "current_revenues": 47704846, "current_expenses": 45361390, "capital_revenues": 3390127, "capital_expenses": 3020552, "capital_grants": 1814936, "income_tax": 20036875, "property_tax": 6642221, "fines": 92050, "residents": 79027},
+      {"year": 2015, "current_revenues": 49560603, "current_expenses": 45868306, "capital_revenues": 2249194, "capital_expenses": 3636075, "capital_grants": 1589311, "income_tax": 22528318, "property_tax": 6405015, "fines": 114927, "residents": 78758},
+      {"year": 2016, "current_revenues": 53501603.68, "current_expenses": 46986569.27, "capital_revenues": 1875016.77, "capital_expenses": 1961401.54, "capital_grants": 1271550.61, "income_tax": 25553313.08, "property_tax": 6515489.13, "fines": 128192.61, "residents": 78635},
+      {"year": 2017, "current_revenues": 55624046.57, "current_expenses": 49854375.37, "capital_revenues": 2088019.71, "capital_expenses": 3588024.19, "capital_grants": 1418889.03, "income_tax": 27664852.36, "property_tax": 6544732.36, "fines": 121835.04, "residents": 78484},
+      {"year": 2018, "current_revenues": 62362956.59, "current_expenses": 58183468.73, "capital_revenues": 4422411.38, "capital_expenses": 5668723.9, "capital_grants": 3568788.08, "income_tax": 31083482.57, "property_tax": 6746220.86, "fines": 79604.26, "residents": 78327},
+      {"year": 2019, "current_revenues": 68446367.26, "current_expenses": 64329448.32, "capital_revenues": 3202887.24, "capital_expenses": 4336696.19, "capital_grants": 875222.1, "income_tax": 34283240.48, "property_tax": 7104995.72, "fines": 83239.42, "residents": 78084},
+      {"year": 2020, "current_revenues": 72694191.23, "current_expenses": 68906998.03, "capital_revenues": 1867912, "capital_expenses": 5893589.05, "capital_grants": 942049.25, "income_tax": 33967600.8, "property_tax": 9323225.5, "fines": 104929.43, "residents": 77719},
+      {"year": 2021, "current_revenues": 75063061.39, "current_expenses": 73077441, "capital_revenues": 1238649.63, "capital_expenses": 5820673.84, "capital_grants": 1063241.74, "income_tax": 35242119.79, "property_tax": 9375845.15, "fines": 114753.19, "residents": 75317},
+      {"year": 2022, "current_revenues": 81038353.84, "current_expenses": 79271001.49, "capital_revenues": 4205975.09, "capital_expenses": 12327547.64, "capital_grants": 3665397.79, "income_tax": 38514731.89, "property_tax": 9762662.11, "fines": 140847.11, "residents": 74590},
+      {"year": 2023, "current_revenues": 97063593.52, "current_expenses": 91930229.13, "capital_revenues": 9170719.7, "capital_expenses": 12137473.57, "capital_grants": 6896486.32, "income_tax": 40324985.55, "property_tax": 12114319.03, "fines": 129504.43, "residents": 74065},
+      {"year": 2024, "current_revenues": 98481003.54, "current_expenses": 97547135.33, "capital_revenues": 1546452.3, "capital_expenses": 6226458.86, "capital_grants": 1525267.68, "income_tax": 39351973.91, "property_tax": 12312246.77, "fines": 124086.53, "residents": 73533},
+      {"year": 2025, "current_revenues": 98691056.7, "current_expenses": 99354032.23, "capital_revenues": 5717465.52, "capital_expenses": 8609182.91, "capital_grants": 5627589.88, "income_tax": 32820978.65, "property_tax": 12248132.02, "fines": 238635.79, "residents": 73054}
+    ]
+  },
+  "budget_totals": {
+    "note": "The rest of table 1 of each closing account, the same pages: financial operations and the printed totals. Used only to check the figures in budget_years.",
+    "rows": [
+      {"year": 2014, "financial_revenues": 1957149, "financial_expenses": 2535989, "revenues": 53052122, "expenses": 50917931},
+      {"year": 2015, "financial_revenues": 1638573, "financial_expenses": 1288196, "revenues": 53448370, "expenses": 50792577},
+      {"year": 2016, "financial_revenues": 1890096.19, "financial_expenses": 3225383.62, "revenues": 57266716.64, "expenses": 52173354.43},
+      {"year": 2017, "financial_revenues": 1473574.47, "financial_expenses": 2124581.46, "revenues": 59185640.75, "expenses": 55566981.02},
+      {"year": 2018, "financial_revenues": 6408255.52, "financial_expenses": 3522248.45, "revenues": 73193623.49, "expenses": 67374441.08},
+      {"year": 2019, "financial_revenues": 4037738.46, "financial_expenses": 3321059.11, "revenues": 75686992.96, "expenses": 71987203.62},
+      {"year": 2020, "financial_revenues": 6758098.51, "financial_expenses": 2940669.35, "revenues": 81320201.74, "expenses": 77741256.43},
+      {"year": 2021, "financial_revenues": 9697251.62, "financial_expenses": 3091019.43, "revenues": 85998962.64, "expenses": 81989134.27},
+      {"year": 2022, "financial_revenues": 13407605.36, "financial_expenses": 2470226.6, "revenues": 98651934.29, "expenses": 94068775.73},
+      {"year": 2023, "financial_revenues": 15640020.33, "financial_expenses": 2830931.35, "revenues": 121874333.55, "expenses": 106898634.05},
+      {"year": 2024, "financial_revenues": 12313063.84, "financial_expenses": 1850566.62, "revenues": 112340519.68, "expenses": 105624160.81},
+      {"year": 2025, "financial_revenues": 14118767.63, "financial_expenses": 2124794.12, "revenues": 118527289.85, "expenses": 110088009.26}
+    ]
+  },
+  "statutory_debt": {
+    "note": "debt, debt_pct and base (current revenues of the previous year used by the city): table 'Ukazovatele celkovej sumy dlhu' in the closing account of each year (2014 and 2015 p. 19, 2016 p. 20, 2017 p. 22, 2018 p. 25, 2019 to 2021 p. 26, 2022 to 2024 p. 24, 2025 p. 20). principal: bank loans without interest, the table before it (2014 p. 18, 2015 account_2016 p. 19, 2016 p. 19, 2017 p. 21, 2018 p. 24, 2019 to 2021 p. 25, 2022 account_2023 p. 24, 2023 p. 24, 2024 p. 23, 2025 report_2025, annex 3, PDF p. 24). other_loans: 2014 investment supplier loans (Eurovia, bridge in the industrial park, SNP square, IMBA, Kolotoče; p. 20), which are not bank loans in the balance sheet; other years minus loans for the pre-financing of EU projects that § 17 (8) leaves out (2015 Robotnícky dom, 2017 kindergartens Tatranská and Na Lúčkach, 2018 to 2025 EU projects; same page as debt). The aid of the Ministry of Finance (1874305, 2020 to 2022) is part of the debt and in state_loans of the register. The balance sheet adds interest not paid yet to the principal: 1754.06 in 2025 (report_2025, annex 3, PDF p. 24). 2015: the closing account of 2016 (p. 20) shows 12856663 and 26.95 %, without leaving out the pre-financing; we keep the figure of the closing account of 2015. 2017 and 2018: the city used a higher base than the current revenues in its own table 1 (53501603.68 and 55624046.57) and does not explain it.",
+    "rows": [
+      {"year": 2014, "debt": 14453737.08, "debt_pct": 32.93, "base": 43896243, "principal": 8387595, "other_loans": 6066142.44},
+      {"year": 2015, "debt": 12072676, "debt_pct": 25.31, "base": 47704846, "principal": 12856662.93, "other_loans": -783987},
+      {"year": 2016, "debt": 10075626, "debt_pct": 20.33, "base": 49560603, "principal": 10075625.67, "other_loans": 0},
+      {"year": 2017, "debt": 8197042, "debt_pct": 14.88, "base": 55072836, "principal": 8397470, "other_loans": -200429},
+      {"year": 2018, "debt": 7325360, "debt_pct": 12.79, "base": 57272958, "principal": 7384532, "other_loans": -59171},
+      {"year": 2019, "debt": 6062402, "debt_pct": 9.72, "base": 62362957, "principal": 6079354, "other_loans": -16952},
+      {"year": 2020, "debt": 7250253, "debt_pct": 10.59, "base": 68446367, "principal": 5714775, "other_loans": -338827},
+      {"year": 2021, "debt": 7256342, "debt_pct": 9.98, "base": 72694191, "principal": 5382037, "other_loans": 0},
+      {"year": 2022, "debt": 9068915, "debt_pct": 12.08, "base": 75063061, "principal": 7299799, "other_loans": -105189},
+      {"year": 2023, "debt": 16395244, "debt_pct": 20.23, "base": 81038354, "principal": 16785184, "other_loans": -389940},
+      {"year": 2024, "debt": 16274657, "debt_pct": 16.77, "base": 97063594, "principal": 16274657, "other_loans": 0},
+      {"year": 2025, "debt": 20093956, "debt_pct": 20.4, "base": 98481004, "principal": 20124555.7, "other_loans": -30600}
+    ]
+  },
+  "account": {
+    "note": "The ZIP files of the council: report_2025 in folder '13 - Výročná správa mesta Banská Bystrica za rok 2025', audit_protocol in '27 - Informatívna správa o výsledku kontroly NKÚ', controller_2025 in '05 - ZÚM BB za r. 2025' (Stanovisko HK), budget_2026 in '06 - Monitorovacia správa o plnení rozpočtu Mesta BB za I. polrok 2026'. account_2025, introductory report: loans p. 8, transfers in the public administration (item 312) p. 8, housing fund loan p. 20, funds p. 8 and 21, unused loan and result after the money that must move to the next year p. 11. principal_paid: audit_protocol p. 33, table 11, row 5 (scanned page). Loan for operations and the lower limit of the EIB loan set by the council: audit_protocol p. 32. Loans not drawn, debt with them: audit_protocol p. 34. overdue_payables: audit_protocol p. 29; the closing account (p. 16) says there were none. overdue_receivables: report_2025, annex 3, PDF p. 19, the same in audit_protocol p. 37; annex 4 of the closing account has 3630877.30 for 2025. debt_pct_2015_later: account_2016 p. 20. foreign_capital_grants_2020: account_2020 p. 11.",
+    "year": 2025,
+    "loans_received": 4869348.93,
+    "principal_paid": 1054628,
+    "housing_fund_loan": 363298,
+    "public_transfers": 37189069.98,
+    "public_transfers_previous": 28478484.40,
+    "reserve_fund_used": 2190698.22,
+    "previous_years_fund_used": 1933781.31,
+    "unused_loan": 1355167.86,
+    "adjusted_result": -8988575.61,
+    "loan_for_operations": 2447707.92,
+    "loan_limit_eib": 19500000,
+    "loan_limit_eib_council": 16500000,
+    "loan_limit_csob": 10000000,
+    "debt_with_undrawn_loans": 49921872.03,
+    "debt_with_undrawn_loans_pct": 50.69,
+    "reserve_fund_start": 1270631.48,
+    "reserve_fund_end": 212597.26,
+    "overdue_receivables": 3225708,
+    "overdue_receivables_previous": 4107415.3,
+    "overdue_receivables_account": 3630877.3,
+    "overdue_payables": 61978.17,
+    "overdue_payables_previous": 285.64,
+    "debt_pct_2015_later": 26.95,
+    "foreign_capital_grants_2020": 39100
+  },
+  "budget": {
+    "note": "budget_2026, file 'MS 2026 - tabuľková časť.pdf', p. 1 (current), 2 (capital) and 3 (financial operations and totals); amended is the column 'očakávaná skutočnosť'. principal_paid is null: the report has only all financial expenses (962445), which can include other payments than principal. Change it when the city publishes a newer report.",
+    "year": 2026,
+    "until": "2026-06-30",
+    "loans_received": 115445,
+    "principal_paid": null,
+    "revenues": {
+      "current": {"approved": 99572257, "amended": 99825366, "executed": 58165143.61},
+      "capital": {"approved": 28268696, "amended": 28028831, "executed": 4519183.17},
+      "financial": {"approved": 21381037, "amended": 27841161, "executed": 4791949.53}
+    },
+    "expenses": {
+      "current": {"approved": 99517257, "amended": 101454999, "executed": 48227152},
+      "capital": {"approved": 47802715, "amended": 52292154, "executed": 7885501},
+      "financial": {"approved": 1902018, "amended": 1948205, "executed": 962445}
+    },
+    "totals": {
+      "revenues": {"approved": 149221990, "amended": 155695358, "executed": 67476276.31},
+      "expenses": {"approved": 149221990, "amended": 155695358, "executed": 57075097}
+    },
+    "programs": [
+      {"code": 1, "name": "Miestna ekonomika", "current": {"approved": 694725, "amended": 722691, "executed": 400749}, "capital": {"approved": 0, "amended": 25139, "executed": 25049}},
+      {"code": 2, "name": "Ľudský potenciál", "current": {"approved": 46216347, "amended": 47594594, "executed": 21126027}, "capital": {"approved": 11335999, "amended": 11451275, "executed": 2667722}},
+      {"code": 3, "name": "Mobilita", "current": {"approved": 14599718, "amended": 14788939, "executed": 7897533}, "capital": {"approved": 16421158, "amended": 18726004, "executed": 4379267}},
+      {"code": 4, "name": "Kvalita prostredia", "current": {"approved": 943948, "amended": 1130205, "executed": 599047}, "capital": {"approved": 12845183, "amended": 14022689, "executed": 592315}},
+      {"code": 5, "name": "Obehové hospodárstvo", "current": {"approved": 4640000, "amended": 4902561, "executed": 1788083}, "capital": {"approved": 0, "amended": 366540, "executed": 0}},
+      {"code": 6, "name": "Sociálne služby a zdravie", "current": {"approved": 9495441, "amended": 9383837, "executed": 4369323}, "capital": {"approved": 3464924, "amended": 3622593, "executed": 98647}},
+      {"code": 7, "name": "Verejné služby a aktívny život", "current": {"approved": 5230720, "amended": 5141669, "executed": 2409627}, "capital": {"approved": 2325704, "amended": 2332108, "executed": 5283}},
+      {"code": 8, "name": "Bezpečnosť", "current": {"approved": 2996174, "amended": 2990016, "executed": 1547389}, "capital": {"approved": 237447, "amended": 237447, "executed": 0}},
+      {"code": 9, "name": "Strategický rozvoj", "current": {"approved": 113375, "amended": 113375, "executed": 20688}, "capital": {"approved": 345795, "amended": 398817, "executed": 39500}},
+      {"code": 10, "name": "Informatizácia", "current": {"approved": 835492, "amended": 833964, "executed": 300213}, "capital": {"approved": 40000, "amended": 40000, "executed": 76745}},
+      {"code": 11, "name": "Otvorená samospráva", "current": {"approved": 508662, "amended": 498662, "executed": 148598}, "capital": {"approved": 0, "amended": 22231, "executed": 0}},
+      {"code": 12, "name": "Interné služby", "current": {"approved": 13242655, "amended": 13354486, "executed": 7619876}, "capital": {"approved": 786505, "amended": 1047311, "executed": 973}}
+    ]
+  }
+}
