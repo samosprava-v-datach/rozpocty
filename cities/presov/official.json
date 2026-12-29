@@ -56,7 +56,7 @@
     ]
   },
   "statutory_debt": {
-    "note": "Table 'Stav dlhu' in the closing account of the year, PDF pages: 2014 p. 32, 2015 p. 30, 2016 and 2017 p. 29, 2018 p. 35, 2019 to 2021 p. 36, 2022 p. 37, 2023 p. 38, 2024 p. 39, 2025 p. 42. assigned_claims: debts for road repairs that the builders sold to a bank (Doprastav, Eurovia, Inžinierske stavby), in the balance sheet among bank loans. state_aid: repayable aid of the Ministry of Finance from 2020 and 2021 (the sum for 2021 and 2022: account_2022 p. 34). other_loans: supplier loans that the city counted and the balance sheet does not have among loans (2014: Ekoprim 909000.00, TATRAN Prešov 829917.81, O.S.V.O. comp. 108900.00; 2015: Ekoprim 606000.00, TATRAN Prešov 789917.81, O.S.V.O. comp. 108900.00, Eurovia 287088.64). accrued_interest: interest that the balance sheet has among short-term bank loans and the debt by law does not; calculated from table 9 in notes_tables of the year, p. 10, loan by loan as the short-term balance minus the principal due next year (table of bank loans in the closing account of the year). unbudgeted_revenues: current revenues outside the budget that the city added to the base of the ratio of the next year (2015: budget_data_2015 p. 2, 2016 and 2017: closing account p. 4). current_revenues_2013: account_2014 p. 32.",
+    "note": "Table 'Stav dlhu' in the closing account of the year, PDF pages: 2014 p. 32, 2015 p. 30, 2016 and 2017 p. 29, 2018 p. 35, 2019 to 2021 p. 36, 2022 p. 37, 2023 p. 38, 2024 p. 39, 2025 p. 42. assigned_claims: debts for road repairs that the builders sold to a bank (Doprastav, Eurovia, Inžinierske stavby), in the balance sheet among bank loans. They are in the debt in full since 2016, in 2015 only the investment part of Eurovia, in other_loans (account_2016 p. 25 and 29, account_2017 p. 26). state_aid: repayable aid of the Ministry of Finance from 2020 and 2021 (the sum for 2021 and 2022: account_2022 p. 34). other_loans: supplier loans that the city counted and the balance sheet does not have among loans (2014: Ekoprim 909000.00, TATRAN Prešov 829917.81, O.S.V.O. comp. 108900.00; 2015: Ekoprim 606000.00, TATRAN Prešov 789917.81, O.S.V.O. comp. 108900.00, Eurovia 287088.64). accrued_interest: interest that the balance sheet has among short-term bank loans and the debt by law does not; calculated from table 9 in notes_tables of the year, p. 10, loan by loan as the short-term balance minus the principal due next year (table of bank loans in the closing account of the year). unbudgeted_revenues: current revenues outside the budget that the city added to the base of the ratio of the next year (2015: budget_data_2015 p. 2, 2016 and 2017: closing account p. 4). current_revenues_2013: account_2014 p. 32.",
     "current_revenues_2013": 52473547.48,
     "unbudgeted_revenues": {"2015": 4399597.82, "2016": 1988525.24, "2017": 1926627.98},
     "rows": [
@@ -75,7 +75,7 @@
     ]
   },
   "account": {
-    "note": "PDF pages. account_2025: loans received p. 13 (ČSOB 2479775.10 and VÚB 4273925.03), bank_principal_paid p. 35, claims_principal_paid p. 38, reserve fund p. 49, ratio of payments p. 42, public transport p. 19, state grant for kindergartens p. 53. state_principal_paid is the change of the state aid (3980880.00 minus 3538560.00, p. 35). Loans of the State Housing Development Fund: p. 35. notes_tables_2025: overdue receivables and payables, tables 4 and 8 (p. 5 and 9). notes_2025: debt to TATRAN Prešov p. 16. account_2023: state aid turned into a grant p. 35.",
+    "note": "PDF pages. account_2025: loans received p. 13 (ČSOB 2479775.10 and VÚB 4273925.03), bank_principal_paid p. 35, claims_principal_paid p. 38, reserve fund p. 49 (reserve_fund_added comes from the surplus of 2024), fines of the city police p. 11, ratio of payments p. 42, public transport p. 19, state grant for kindergartens p. 53. state_principal_paid is the change of the state aid (3980880.00 minus 3538560.00, p. 35). Loans of the State Housing Development Fund: p. 35. notes_tables_2025: overdue receivables and payables, tables 4 and 8 (p. 5 and 9). notes_2025: debt to TATRAN Prešov p. 16. account_2023: state aid turned into a grant p. 35.",
     "year": 2025,
     "loans_received": 6753700.13,
     "bank_principal_paid": 2502072.42,
@@ -86,6 +86,7 @@
     "tatran_debt": 389917.81,
     "state_aid_forgiven": 2246523,
     "reserve_fund_start": 4971400.57,
+    "reserve_fund_added": 1200000,
     "reserve_fund_end": 477317.64,
     "reserve_fund_stadium": 4970000,
     "reserve_fund_transport": 724082.93,
@@ -93,6 +94,7 @@
     "overdue_receivables_previous": 3243405.7,
     "overdue_payables": 57347.31,
     "overdue_payables_previous": 66,
+    "police_fines": 145704.27,
     "transport_subsidy": 8441666.63,
     "kindergarten_grant": 9219569
   },

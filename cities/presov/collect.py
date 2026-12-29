@@ -92,6 +92,8 @@ def check_official(official: dict, indiv: list[dict]) -> None:
         raise Rejected("official.json: account or debt is not from the last year")
     paid = a["bank_principal_paid"] + a["claims_principal_paid"] + a["state_principal_paid"]
     agree(f"debt after the loans and payments of {a['year']}", debts["rows"][-2]["debt"] + a["loans_received"] - paid, last["debt"])
+    used = a["reserve_fund_stadium"] + a["reserve_fund_transport"]
+    agree(f"reserve fund {a['year']}", a["reserve_fund_start"] + a["reserve_fund_added"] - used, a["reserve_fund_end"])
 
 
 def main() -> None:
