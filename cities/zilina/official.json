@@ -1,0 +1,145 @@
+{
+  "documents": {
+    "account_2014": {"title": "Záverečný účet mesta Žilina za rok 2014", "url": "https://zilina.sk/wp-content/uploads/2021/03/RozpocetMesta_20150729083819.pdf"},
+    "account_2015": {"title": "Záverečný účet mesta Žilina za rok 2015", "url": "https://zilina.sk/wp-content/uploads/2021/03/RozpocetMesta_20160531111938.pdf"},
+    "account_2016": {"title": "Záverečný účet mesta Žilina za rok 2016", "url": "https://zilina.sk/wp-content/uploads/2021/03/RozpocetMesta_20170510125922.pdf"},
+    "account_2017": {"title": "Záverečný účet mesta Žilina za rok 2017", "url": "https://zilina.sk/wp-content/uploads/2021/03/RozpocetMesta_20180523142559.pdf"},
+    "account_2018": {"title": "Záverečný účet mesta Žilina za rok 2018", "url": "https://zilina.sk/wp-content/uploads/2021/03/RozpocetMesta_20190430160246.pdf"},
+    "account_2019": {"title": "Záverečný účet mesta Žilina za rok 2019", "url": "https://zilina.sk/wp-content/uploads/2021/03/RozpocetMesta_20200521152114.pdf"},
+    "account_2020": {"title": "Záverečný účet mesta Žilina za rok 2020", "url": "https://zilina.sk/wp-content/uploads/2021/05/ZU-2020.pdf"},
+    "account_2021": {"title": "Záverečný účet mesta Žilina za rok 2021", "url": "https://zilina.sk/wp-content/uploads/2022/05/Zaverecny-ucet-2021.pdf"},
+    "account_2022": {"title": "Záverečný účet mesta Žilina za rok 2022", "url": "https://zilina.sk/wp-content/uploads/2023/05/ZU-mesta-Zilina-za-rok-2022.pdf"},
+    "account_2023": {"title": "Záverečný účet mesta Žilina za rok 2023", "url": "https://zilina.sk/wp-content/uploads/2024/05/Mesto-Zilina-Zaverecny-ucet-za-rok-2023.pdf"},
+    "account_2024": {"title": "Záverečný účet mesta Žilina za rok 2024", "url": "https://zilina.sk/wp-content/uploads/2025/05/ZU-2024.pdf"},
+    "account_2025": {"title": "Záverečný účet mesta Žilina za rok 2025", "url": "https://zilina.sk/wp-content/uploads/2026/05/Zaverecny-ucet-2025.pdf"},
+    "controller_2015": {"title": "Stanovisko hlavného kontrolóra k záverečnému účtu za rok 2015", "url": "https://zilina.sk/wp-content/uploads/2021/01/Odborne_stanovisko_k_navrhu_zaverecnemu_uctu_za_rok_2015.pdf"},
+    "controller_2016": {"title": "Stanovisko hlavného kontrolóra k záverečnému účtu za rok 2016", "url": "https://zilina.sk/wp-content/uploads/2021/01/Odborne_stanovisko_k_navrhu_zaverecnemu_uctu_za_rok_2016.pdf"},
+    "controller_2018": {"title": "Stanovisko hlavnej kontrolórky k záverečnému účtu za rok 2018", "url": "https://zilina.sk/wp-content/uploads/2021/01/Odborne_stanovisko_k_navrhu_zaverecnemu_uctu_za_rok_2018.pdf"},
+    "report_2025": {"title": "Výročná správa mesta Žilina za rok 2025", "url": "https://zilina.sk/wp-content/uploads/2026/08/Mesto-Zilina-Vyrocna-sprava-2025-1.pdf"},
+    "budget_2026": {"title": "Monitorovacia správa o plnení rozpočtu k 30. 6. 2026", "url": "https://zilina.sk/wp-content/uploads/2026/10/Informativna-a-monitorovacia-sprava-o-plneni-programoveho-rozpoctu-mesta-Zilina-k-30.06.2026.pdf"},
+    "loans_2026": {"title": "Prehľad o úveroch mesta Žilina z decembra 2026", "url": "https://zilina.sk/wp-content/uploads/2026/12/17.-Prehlad-o-uveroch-a-uprava-splatnosti-uveru-c.-174_2017.pdf"},
+    "controller_2026": {"title": "Stanovisko hlavnej kontrolórky k úprave splatnosti úveru z decembra 2026", "url": "https://zilina.sk/wp-content/uploads/2026/12/16.-Odborne-stanovisko-UHK-k-uprave-podmienok-existujuceho-uveru-c.-174_2017_UZ.pdf"},
+    "audit_2026": {"title": "Kontrola hospodárenia krajských miest, NKÚ SR", "url": "https://www.nku.gov.sk/documents/d/nku/kontrola-hospodarenia-krajskych-miest-pdf"},
+    "residents": {"title": "počet obyvateľov Žiliny k 31. decembru, Štatistický úrad SR", "url": "https://statdata.statistics.sk/public/api/dc/opendata/cube/dataset/om7012rr/rows/e_nuts15,SOURCE_ORDER,SK031B517402/columns/e_year,SOURCE_ORDER,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025/context/e_sex,SOURCE_ORDER,TOTAL~e_indic,SOURCE_ORDER,U_OM_0005~e_unit,SOURCE_ORDER,UNIT_PERS?lang=SK&type=CSV"}
+  },
+  "budget_years": {
+    "note": "Budget of the city with its budgetary organisations (schools, the seniors' home and the office of the chief architect), in euros. Table 'Sumarizácia príjmov a výdavkov' in the closing account of each year, printed pages 2014: 197, 2015: 202, 2016: 159, 2017: 155, 2018: 153, 2019: 175, 2020: 173, 2021: 197, 2022: 188, 2023: 197, 2024: 202, 2025: 206. result: printed there as 'Výsledok hospodárenia po vylúčení FO'. income_tax is item 110, property_tax item 120 (the same as 121), capital_grants item 320, fines item 222, in the table 'Príjmy celkom' of the same documents, printed pages 2014: 15 and 17, 2015: 16 and 17, 2016: 15 and 16, 2017: 16 to 18, 2018: 17 to 19, 2019: 18 to 20, 2020: 18 and 20, 2021: 19 and 21, 2022: 19 to 21, 2023 to 2025: 21 to 23. capital_grants of 2015 and 2016 with the budgetary organisations: controller_2015 p. 6 and controller_2016 p. 7. A page of a closing account in a PDF viewer is one higher than the printed one.",
+    "rows": [
+      {"year": 2014, "current_revenues": 50573141.3, "current_expenses": 45508140.97, "capital_revenues": 1726651.54, "capital_expenses": 2059612.73, "result": 4732039.14, "capital_grants": 1424116.42, "income_tax": 21669045.9, "property_tax": 7893838.07, "fines": 333637.79},
+      {"year": 2015, "current_revenues": 56475717.66, "current_expenses": 46611206.74, "capital_revenues": 3035566.79, "capital_expenses": 9215177.32, "result": 3684900.39, "capital_grants": 2825260.0, "income_tax": 24493205.39, "property_tax": 8048672.72, "fines": 330529.27},
+      {"year": 2016, "current_revenues": 59893911.6, "current_expenses": 50632114.99, "capital_revenues": 10818283.88, "capital_expenses": 5217982.2, "result": 14862098.29, "capital_grants": 1895371.19, "income_tax": 27795827.16, "property_tax": 9091168.62, "fines": 271317.57},
+      {"year": 2017, "current_revenues": 62292656.22, "current_expenses": 54267439.27, "capital_revenues": 2154332.44, "capital_expenses": 8921506.84, "result": 1258042.55, "capital_grants": 1425896.59, "income_tax": 29959534.21, "property_tax": 8425485.55, "fines": 302890.0},
+      {"year": 2018, "current_revenues": 69669078.4, "current_expenses": 59944166.15, "capital_revenues": 1950531.18, "capital_expenses": 13422988.64, "result": -1747545.21, "capital_grants": 110343.02, "income_tax": 33807908.25, "property_tax": 8382423.17, "fines": 424939.94},
+      {"year": 2019, "current_revenues": 74483917.71, "current_expenses": 65691498.79, "capital_revenues": 3873118.36, "capital_expenses": 11592167.76, "result": 1073369.52, "capital_grants": 3684918.09, "income_tax": 37258657.77, "property_tax": 8267375.45, "fines": 249463.36},
+      {"year": 2020, "current_revenues": 80487508.51, "current_expenses": 71098123.1, "capital_revenues": 1834560.47, "capital_expenses": 5220489.45, "result": 6003456.43, "capital_grants": 1470842.79, "income_tax": 37098104.83, "property_tax": 11589178.91, "fines": 238666.76},
+      {"year": 2021, "current_revenues": 81423168.35, "current_expenses": 76065984.33, "capital_revenues": 2475581.05, "capital_expenses": 8144537.39, "result": -311772.32, "capital_grants": 2273378.23, "income_tax": 38520553.26, "property_tax": 11475953.64, "fines": 299563.56},
+      {"year": 2022, "current_revenues": 89486180.9, "current_expenses": 85796666.78, "capital_revenues": 3723277.65, "capital_expenses": 10784503.47, "result": -3371711.7, "capital_grants": 3295601.09, "income_tax": 42096223.92, "property_tax": 12045839.07, "fines": 387854.23},
+      {"year": 2023, "current_revenues": 106930160.5, "current_expenses": 100931230.15, "capital_revenues": 6023721.09, "capital_expenses": 12973539.17, "result": -950887.73, "capital_grants": 5810947.27, "income_tax": 45323382.53, "property_tax": 11909179.61, "fines": 289022.53},
+      {"year": 2024, "current_revenues": 110270478.56, "current_expenses": 105728960.61, "capital_revenues": 1644754.29, "capital_expenses": 13152518.06, "result": -6966245.82, "capital_grants": 690523.48, "income_tax": 43974122.83, "property_tax": 16490450.14, "fines": 603376.63},
+      {"year": 2025, "current_revenues": 115220578.24, "current_expenses": 111599406.83, "capital_revenues": 1405181.78, "capital_expenses": 8487854.37, "result": -3461501.18, "capital_grants": 756889.39, "income_tax": 37526606.21, "property_tax": 16726324.53, "fines": 680790.15}
+    ]
+  },
+  "residents": {
+    "note": "Residents with permanent residence on 31 December, Statistical Office, cube om7012rr, indicator U_OM_0005. The census of 2021 raised the number. The closing accounts quote other numbers from the register of the city (80 112 for 2025).",
+    "rows": [
+      {"year": 2014, "residents": 81155},
+      {"year": 2015, "residents": 81114},
+      {"year": 2016, "residents": 81041},
+      {"year": 2017, "residents": 80978},
+      {"year": 2018, "residents": 80810},
+      {"year": 2019, "residents": 80727},
+      {"year": 2020, "residents": 80386},
+      {"year": 2021, "residents": 81940},
+      {"year": 2022, "residents": 81219},
+      {"year": 2023, "residents": 80634},
+      {"year": 2024, "residents": 80257},
+      {"year": 2025, "residents": 79873}
+    ]
+  },
+  "statutory_debt": {
+    "note": "debt, debt_pct and base (current revenues of the previous year) in the part 'Prehľad o stave a vývoji dlhu' of the closing account of each year, printed pages 2014: 209, 2015: 213, 2016: 168 to 170, 2017: 164 and 165, 2018: 163, 2019: 186, 2020: 186, 2021: 212, 2022: 204, 2023: 215, 2024: 218, 2025: 224. 2014 and 2015: the variant with the repayable aid of the state. 2016 and 2017: the closing accounts left out the supplier loan for roads (published_debt, published_pct); the ministry of finance confirmed in 2019 that it belongs to the debt (controller_2018 p. 16) and the city adds it in loans_2026 (charts on PDF pages 6 and 8: 20 345 112 and 19 251 848 euros, 34.1 % and 31.2 %). debt and debt_pct of these two years are calculated: published_debt + supplier_loan, divided by base. base of 2014 to 2018 includes revenues outside of the budget, so it is higher than current_revenues of the previous year (outside_budget: printed for 2014, p. 209). other_loans: debt by law minus bank loans and state loans in the balance sheet, calculated. It is accrued interest, which the balance sheet has among bank loans ('Bankové úvery + nahromadené úroky'), and in 2015 also prefinancing, the short-term loan VÚB 1493/2015 for a European project (account_2015 p. 214).",
+    "rows": [
+      {"year": 2014, "debt": 29749598.18, "debt_pct": 55.07, "base": 54025845.93, "other_loans": 0, "outside_budget": 4160593.74},
+      {"year": 2015, "debt": 27651274.38, "debt_pct": 51.16, "base": 54048864.47, "other_loans": -710571.56, "prefinancing": 710571.56},
+      {"year": 2016, "debt": 20345111.78, "debt_pct": 34.11, "base": 59644904.65, "other_loans": -10020.73, "published_debt": 13819824.38, "published_pct": 23.17, "supplier_loan": 6525287.4},
+      {"year": 2017, "debt": 19251847.82, "debt_pct": 31.24, "base": 61632048.58, "other_loans": -8516.24, "published_debt": 13161579.58, "published_pct": 21.36, "supplier_loan": 6090268.24},
+      {"year": 2018, "debt": 23154289.85, "debt_pct": 36.18, "base": 64004714.83, "other_loans": -6602.2},
+      {"year": 2019, "debt": 20012946.89, "debt_pct": 28.73, "base": 69669078.4, "other_loans": -5149.63},
+      {"year": 2020, "debt": 19977733.13, "debt_pct": 26.82, "base": 74483917.71, "other_loans": -3976.35},
+      {"year": 2021, "debt": 19559625.84, "debt_pct": 24.3, "base": 80487508.51, "other_loans": -3842.08},
+      {"year": 2022, "debt": 19850630.28, "debt_pct": 24.38, "base": 81423168.35, "other_loans": -22874.47},
+      {"year": 2023, "debt": 18248345.11, "debt_pct": 20.39, "base": 89486180.9, "other_loans": -46641.83},
+      {"year": 2024, "debt": 20102702.46, "debt_pct": 18.8, "base": 106930160.5, "other_loans": -28723.33},
+      {"year": 2025, "debt": 24549493.01, "debt_pct": 22.26, "base": 110270478.56, "other_loans": -30452.64}
+    ]
+  },
+  "account": {
+    "note": "account_2025, printed pages: loans p. 225 to 227 and p. 23 (item 513), overdue receivables p. 242, payables p. 244, reserve fund p. 246, parking and fines p. 10, public transport p. 93, current transfers from the public administration p. 22 (item 312). Previous year: account_2024 p. 236 (receivables), p. 238 (payables), p. 10 (parking), p. 23 (item 312). loans_received and principal_paid: only the loans that belong to the debt by law. transport_subsidy: only the advance payment for 2025, the city also paid parts of the losses of older years. ministry_claim: money to be returned to the ministry of economy, 588 208 + 299 096, p. 244. state_aid_repaid: account_2016 p. 40 and 170, sale of the houses p. 12. state_aid_forgiven: loans_2026 PDF p. 5. income_tax_share: account_2024 p. 6 and account_2025 p. 6, its reason audit_2026 PDF p. 4. budget_organisations: report_2025 PDF p. 127. Purchase of shares of Žilinské komunikácie by Technické služby in April 2026: report_2025 PDF p. 88, money put into Žilina Invest PDF p. 129.",
+    "year": 2025,
+    "loans_received": 7088770.91,
+    "principal_paid": 2641980.36,
+    "supplier_loan": 2610114.96,
+    "housing_fund_loans": 8341291.31,
+    "environmental_fund_loans": 3837182.67,
+    "ministry_claim": 887304.0,
+    "state_aid_repaid": 8621244.66,
+    "state_aid_forgiven": 2047137.0,
+    "income_tax_share": 55.1,
+    "income_tax_share_previous": 70.0,
+    "public_transfers": 39517243.94,
+    "public_transfers_previous": 30418258.37,
+    "transport_subsidy": 8100000.0,
+    "parking": 1781179.8,
+    "parking_previous": 1268674.7,
+    "parking_fines": 539759.38,
+    "reserve_fund_start": 804844.72,
+    "reserve_fund_end": 431628.7,
+    "overdue_receivables": 4863507.11,
+    "overdue_receivables_previous": 4765381.12,
+    "overdue_payables": 110910.73,
+    "overdue_payables_previous": 60558.59,
+    "budget_organisations": 38,
+    "shares_bought": 80.36,
+    "shares_loan": 3960000,
+    "invested_in_zilina_invest": 129403098.16
+  },
+  "budget": {
+    "note": "budget_2026, printed pages: programs p. 157 and 158, revenues, expenses and totals p. 174, loans p. 175, property_purchase p. 50. loans_received: item 513, p. 19. principal_paid: only the loans that belong to the debt by law, with loans of the housing and environmental funds it is 2 188 375.04. debt_latest: loans_2026 PDF p. 5 and controller_2026 p. 3. Change it when the city publishes a newer report.",
+    "year": 2026,
+    "until": "2026-06-30",
+    "loans_received": 4019983.3,
+    "principal_paid": 1695756.18,
+    "debt": 26873720.13,
+    "property_purchase": 1870000,
+    "debt_latest": {"date": "2026-10-31", "debt": 29271480.44, "debt_pct": 25.4},
+    "revenues": {
+      "current": {"approved": 116365055, "amended": 118958958, "executed": 64353019.98},
+      "capital": {"approved": 100000, "amended": 1147689, "executed": 1883023.15},
+      "financial": {"approved": 22163896, "amended": 25638167, "executed": 7418060.98}
+    },
+    "expenses": {
+      "current": {"approved": 113319959, "amended": 116951656, "executed": 54344320.26},
+      "capital": {"approved": 20862588, "amended": 24332745, "executed": 4647579.87},
+      "financial": {"approved": 4446404, "amended": 4460413, "executed": 2362348.71}
+    },
+    "totals": {
+      "revenues": {"approved": 138628951, "amended": 145744814, "executed": 73654104.11},
+      "expenses": {"approved": 138628951, "amended": 145744814, "executed": 61354248.84}
+    },
+    "programs": [
+      {"code": 1, "name": "Plánovanie, manažment, kontrola", "current": {"approved": 739000, "amended": 739000, "executed": 292487.6}, "capital": {"approved": 100000, "amended": 100000, "executed": 0}},
+      {"code": 2, "name": "Podporná činnosť", "current": {"approved": 15297997, "amended": 15477026, "executed": 7128492.33}, "capital": {"approved": 5133842, "amended": 4871533, "executed": 2292240.32}},
+      {"code": 3, "name": "Rozvojové projekty", "current": {"approved": 210000, "amended": 298966, "executed": 145802.74}, "capital": {"approved": 715000, "amended": 788294, "executed": 117627.17}},
+      {"code": 4, "name": "Služby občanom", "current": {"approved": 1079889, "amended": 1085174, "executed": 302274.87}, "capital": {"approved": 684698, "amended": 622541, "executed": 29145.5}},
+      {"code": 5, "name": "Bezpečnosť", "current": {"approved": 4395077, "amended": 4364630, "executed": 2134991.97}, "capital": {"approved": 107375, "amended": 396171, "executed": 65557.22}},
+      {"code": 6, "name": "Odpadové hospodárstvo", "current": {"approved": 7493450, "amended": 7457251, "executed": 3359509.07}, "capital": {"approved": 756015, "amended": 1098648, "executed": 275967.84}},
+      {"code": 7, "name": "Doprava a miestne komunikácie", "current": {"approved": 13750888, "amended": 14192307, "executed": 7774518.74}, "capital": {"approved": 7889472, "amended": 9014116, "executed": 825044.3}},
+      {"code": 8, "name": "Vzdelávanie", "current": {"approved": 51712762, "amended": 54227371, "executed": 24057385.52}, "capital": {"approved": 1427397, "amended": 1746546, "executed": 434617.49}},
+      {"code": 9, "name": "Kultúra a cestovný ruch", "current": {"approved": 2473391, "amended": 2607266, "executed": 1346219.03}, "capital": {"approved": 327245, "amended": 410246, "executed": 55302.92}},
+      {"code": 10, "name": "Šport", "current": {"approved": 2384560, "amended": 2717060, "executed": 1603838.04}, "capital": {"approved": 695579, "amended": 741579, "executed": 114852.74}},
+      {"code": 11, "name": "Prostredie pre život", "current": {"approved": 4573500, "amended": 4520196, "executed": 2032259.87}, "capital": {"approved": 2269669, "amended": 3558684, "executed": 85844.12}},
+      {"code": 12, "name": "Bývanie", "current": {"approved": 3716992, "amended": 3817137, "executed": 1654132.91}, "capital": {"approved": 323080, "amended": 302221, "executed": 164917.32}},
+      {"code": 13, "name": "Sociálne služby", "current": {"approved": 5492453, "amended": 5448272, "executed": 2512407.57}, "capital": {"approved": 433216, "amended": 682166, "executed": 186462.93}}
+    ]
+  }
+}
