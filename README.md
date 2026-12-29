@@ -46,7 +46,8 @@ When a city fails, its last valid `finance.json` stays and the other cities go o
    only the shared texts. The names of the texts are in `common/texts.py`.
 5. If the city is not a regional capital, add it to `CITIES` in `compare.py`.
 
-The links between the pages and the overview are made by `build.py`.
+The links between the pages and the overview are made by `build.py`. When another of our sites has
+a page about the city, add it to `HOUSING` or `SPENDING` there. The footer never lists cities.
 
 ## Differences between the cities
 
