@@ -16,7 +16,6 @@ from common.official import build_budget  # noqa: E402
 
 FOLDER = Path(__file__).resolve().parent
 ICO, RUZ_ID = "00321796", 6534
-MICRO_TEMPLATE = 687  # statement of a micro company (Úč MUJ)
 
 # All companies with a city share, both contributory organisations, the seniors' home and the office
 # of the chief architect. The other 36 budgetary organisations are schools and school facilities.
@@ -34,34 +33,9 @@ ENTITIES = [
     {"ico": "53947002", "ruz_id": 2001283, "name": "Mestská knižnica Žilina", "role": "knižnica, od roku 2026 Mestská kultúra Žilina (príspevková org.)", "kind": "org"},
     {"ico": "00647713", "ruz_id": 11349, "name": "Úsmev – zariadenie pre seniorov", "role": "starostlivosť o seniorov (rozpočtová org.)", "kind": "org"},
     {"ico": "53001508", "ruz_id": 1898996, "name": "Útvar hlavného architekta mesta Žilina", "role": "územný rozvoj a architektúra (rozpočtová org.)", "kind": "org"},
-]
-MICRO_ENTITIES = [
     {"ico": "36416754", "ruz_id": 268976, "name": "Žilina Invest, s. r. o.", "role": "pozemky a infraštruktúra pre závody Kia a Mobis (51 % mesto)", "kind": "company"},
     {"ico": "55834191", "ruz_id": 2233292, "name": "Energetická spoločnosť mesta Žilina, s. r. o.", "role": "energetické služby (100 % mesto)", "kind": "company"},
 ]
-
-
-def micro_row(ent: dict, stored: bool) -> dict:
-    """The last individual statement of a micro company. register.entity_rows reads only the longer one."""
-    ids = register.entity(ent["ruz_id"], ent["ico"], stored)["idUctovnychZavierok"]
-    filed = [register.ruz_json(f"uctovna-zavierka?id={zid}", f"uz_{zid}", stored) for zid in ids]
-    latest = max((z for z in filed if not z.get("konsolidovana")), key=lambda z: (z["obdobieOd"], z.get("datumPodania", ""), z["id"]))
-    reports = [register.ruz_json(f"uctovny-vykaz?id={vid}", f"uv_{vid}", stored) for vid in latest["idUctovnychVykazov"]]
-    report = next((r for r in reports if r.get("idSablony") == MICRO_TEMPLATE and r.get("obsah", {}).get("tabulky")), None)
-    if not report:
-        raise Rejected(f"missing Úč MUJ statement for {ent['name']} ({latest['obdobieOd'][:4]})")
-    assets, liabilities, pnl = zip(register.template(MICRO_TEMPLATE, stored)["tabulky"], report["obsah"]["tabulky"])
-    value = lambda table, **row: register.table_row_value(*table, col_idx=0, **row)
-    return {
-        **ent,
-        "year": int(latest["obdobieOd"][:4]),
-        "filed": latest.get("datumPodania", ""),
-        "assets": value(assets, prefix="SPOLU MAJETOK"),
-        "equity": value(liabilities, code="A."),
-        "bank_loans": value(liabilities, code="B.III.") + value(liabilities, code="B.VI."),
-        "revenues": value(pnl, prefix="Výnosy z hospodárskej činnosti spolu"),
-        "net_result": value(pnl, prefix="Výsledok hospodárenia za účtovné obdobie po zdanení"),
-    }
 
 
 def check_official(official: dict, indiv: list[dict]) -> None:
@@ -117,7 +91,6 @@ def main() -> None:
         {r["year"]: r["debt"] for r in debts},
         {r["year"]: r["residents"] for r in official["residents"]["rows"]},
     )
-    entities = register.entity_rows(ENTITIES, args.stored) + [micro_row(ent, args.stored) for ent in MICRO_ENTITIES]
     register.write_finance(
         FOLDER,
         {
@@ -136,7 +109,7 @@ def main() -> None:
             ],
             "fines": {r["year"]: r["fines"] for r in history},
             "budget": build_budget(official),
-            "entities": register.sort_entities(entities),
+            "entities": register.entity_rows(ENTITIES, args.stored),
         },
     )
 

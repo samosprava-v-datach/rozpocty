@@ -24,32 +24,8 @@ ENTITIES = [
     {"ico": "37920413", "ruz_id": 78288, "name": "Mestské hospodárstvo a správa lesov", "role": "cesty, zeleň, športoviská a lesy (rozpočtová org.)", "kind": "org"},
     {"ico": "36124702", "ruz_id": 237032, "name": "Sociálne služby mesta Trenčín", "role": "starostlivosť o seniorov a jasle (rozpočtová org.)", "kind": "org"},
     {"ico": "36129755", "ruz_id": 231535, "name": "Školské zariadenia mesta Trenčín", "role": "materské školy a jedálne (rozpočtová org.)", "kind": "org"},
+    {"ico": "44510152", "ruz_id": 766672, "name": "Trenčianska parkovacia spoločnosť, a. s.", "role": "parkovanie (100 % mesto)", "kind": "company"},
 ]
-PARKING = {"ico": "44510152", "ruz_id": 766672, "name": "Trenčianska parkovacia spoločnosť, a. s.", "role": "parkovanie (100 % mesto)", "kind": "company"}
-MICRO_TEMPLATE = 687  # statement of a micro company, common/register.py reads only the larger one
-
-
-def micro_company(ent: dict, stored: bool) -> dict:
-    """The last statement of a micro company, in the same form as register.entity_rows gives it."""
-    ids = register.entity(ent["ruz_id"], ent["ico"], stored)["idUctovnychZavierok"]
-    statements = [register.ruz_json(f"uctovna-zavierka?id={i}", f"uz_{i}", stored) for i in ids]
-    latest = max(statements, key=lambda z: (z["obdobieOd"], z.get("datumPodania", ""), z["id"]))
-    reports = [register.ruz_json(f"uctovny-vykaz?id={i}", f"uv_{i}", stored) for i in latest["idUctovnychVykazov"]]
-    report = next((r for r in reports if r.get("idSablony") == MICRO_TEMPLATE), None)
-    if not report:
-        raise Rejected(f"missing statement of a micro company for {ent['name']} ({latest['obdobieOd']})")
-    tables = list(zip(register.template(MICRO_TEMPLATE, stored)["tabulky"], report["obsah"]["tabulky"]))
-    value = lambda table, **row: register.table_row_value(*tables[table], col_idx=0, **row)
-    return {
-        **ent,
-        "year": int(latest["obdobieOd"][:4]),
-        "filed": latest.get("datumPodania", ""),
-        "assets": value(0, prefix="SPOLU MAJETOK"),
-        "equity": value(1, code="A."),
-        "bank_loans": value(1, code="B.III.") + value(1, code="B.VI."),
-        "revenues": value(2, prefix="Výnosy z hospodárskej činnosti spolu"),
-        "net_result": value(2, prefix="Výsledok hospodárenia za účtovné obdobie po zdanení"),
-    }
 
 
 def check_official(official: dict, indiv: list[dict]) -> None:
@@ -114,7 +90,7 @@ def main() -> None:
             "results": results,
             "fines": {r["year"]: r["fines"] for r in history},
             "budget": build_budget(official),
-            "entities": register.sort_entities([*register.entity_rows(ENTITIES, args.stored), micro_company(PARKING, args.stored)]),
+            "entities": register.entity_rows(ENTITIES, args.stored),
         },
     )
 

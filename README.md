@@ -2,7 +2,7 @@
 
 Pages about the budget, debt and accounts of Slovak cities, one for every city, and an
 overview that compares the regional capitals. All of them from official records.
-So far Trnava, Bratislava and Košice.
+All eight regional capitals have a page.
 
 You need Python 3.11 or newer and no third-party packages.
 
@@ -53,12 +53,19 @@ The links between the pages and the overview are made by `build.py`.
 - **Debt.** Trnava shows bank loans. Bratislava shows the debt by law, which includes
   repayable aid from the state and leaves out a loan of the National Development Fund II.
   Košice shows it too. It includes a loan for roads that the balance sheet does not have among
-  bank loans, so it is higher than in the comparison of cities.
+  bank loans, so it is higher than in the comparison of cities. Banská Bystrica, Nitra, Prešov,
+  Trenčín and Žilina show the debt by law as well. It differs from the balance sheet by loans for
+  EU projects, supplier loans, a housing loan or accrued interest; `check_official` of every city
+  names them.
+- **Ratio by law.** Nitra did not publish it for 2014 to 2019, so it is calculated. Žilina left a
+  supplier loan out in 2016 and 2017, its page adds it and quotes the published ratios too.
 - **Provisions.** Bratislava cancels and creates them again every year, which adds the same
-  money to revenues and expenses. Its page leaves them out (`without_provisions`). The
-  comparison of cities leaves them out for all.
+  money to revenues and expenses. Banská Bystrica did it up to 2018. Their pages leave them out
+  (`without_provisions`). The comparison of cities leaves them out for all.
 - **Budget.** The portal of Trnava shows the city without its schools. The documents of
-  Bratislava and Košice include them.
+  the other cities include them.
+- **Names.** The shared sentences have feminine verbs. The pages of Košice, Prešov and Trenčín
+  replace them.
 - **Boroughs.** Bratislava and Košice have boroughs with their own accounts. The page of
   Trnava does not compare it with them.
 

@@ -16,7 +16,6 @@ from common.official import build_budget  # noqa: E402
 
 FOLDER = Path(__file__).resolve().parent
 ICO, RUZ_ID = "00327646", 2217
-MICRO_TEMPLATE = 687  # Úč MÚJ, the short statement of the smallest companies
 
 # All companies where the city has at least 45 %, the contributory organisation and both homes for
 # seniors. The other budgetary organisations are schools and a leisure centre. The water company
@@ -31,35 +30,8 @@ ENTITIES = [
     {"ico": "00187437", "ruz_id": 7353, "name": "Park kultúry a oddychu", "role": "kultúra (príspevková org.)", "kind": "org"},
     {"ico": "00691976", "ruz_id": 18181, "name": "Zariadenie pre seniorov Harmónia", "role": "starostlivosť o seniorov (rozpočtová org.)", "kind": "org"},
     {"ico": "00692000", "ruz_id": 29338, "name": "Zariadenie pre seniorov Náruč", "role": "starostlivosť o seniorov (rozpočtová org.)", "kind": "org"},
+    {"ico": "50494970", "ruz_id": 1659609, "name": "FUTBAL TATRAN ARÉNA, s. r. o.", "role": "futbalový štadión (100 % mesto)", "kind": "company"},
 ]
-STADIUM = {"ico": "50494970", "ruz_id": 1659609, "name": "FUTBAL TATRAN ARÉNA, s. r. o.", "role": "futbalový štadión (100 % mesto)", "kind": "company"}
-
-
-def micro_company(ent: dict, stored: bool) -> dict:
-    """The last statement of a company that files the short form, which register.entity_rows does not read."""
-    unit = register.entity(ent["ruz_id"], ent["ico"], stored)
-    filed = [register.ruz_json(f"uctovna-zavierka?id={i}", f"uz_{i}", stored) for i in unit["idUctovnychZavierok"]]
-    latest = max(filed, key=lambda z: (z["obdobieOd"], z.get("datumPodania", ""), z["id"]))
-    reports = [register.ruz_json(f"uctovny-vykaz?id={i}", f"uv_{i}", stored) for i in latest["idUctovnychVykazov"]]
-    report = next((v for v in reports if v.get("idSablony") == MICRO_TEMPLATE and v.get("obsah", {}).get("tabulky")), None)
-    year = int(latest["obdobieOd"][:4])
-    if not report:
-        raise Rejected(f"missing Úč MÚJ statement for {ent['name']} ({year})")
-    assets, liabilities, result = zip(register.template(MICRO_TEMPLATE, stored)["tabulky"], report["obsah"]["tabulky"])
-
-    def value(table: tuple[dict, dict], **row: str) -> float:
-        return round(register.table_row_value(*table, col_idx=0, **row), 2)
-
-    return {
-        **ent,
-        "year": year,
-        "filed": latest.get("datumPodania", ""),
-        "assets": value(assets, prefix="SPOLU MAJETOK"),
-        "equity": value(liabilities, code="A."),
-        "bank_loans": round(value(liabilities, prefix="Dlhodobé bankové úvery") + value(liabilities, prefix="Bežné bankové úvery"), 2),
-        "revenues": value(result, prefix="Výnosy z hospodárskej činnosti spolu"),
-        "net_result": value(result, prefix="Výsledok hospodárenia za účtovné obdobie po zdanení"),
-    }
 
 
 def agree(label: str, one: float, other: float, tolerance: float = 0.05) -> None:
@@ -125,7 +97,7 @@ def main() -> None:
             "results": [{**r, "result": round(r["current"] + r["capital"], 2)} for r in results],
             "fines": {r["year"]: r["fines"] for r in history},
             "budget": build_budget(official),
-            "entities": register.sort_entities([*register.entity_rows(ENTITIES, args.stored), micro_company(STADIUM, args.stored)]),
+            "entities": register.entity_rows(ENTITIES, args.stored),
         },
     )
 

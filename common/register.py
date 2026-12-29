@@ -24,6 +24,7 @@ INDIV_PNL = 727
 KONS_BALANCE = 684
 KONS_PNL = 696
 POD_TEMPLATE = 699
+MICRO_TEMPLATE = 687  # short statement of the smallest companies (Úč MUJ)
 FIRST_YEAR = 2014
 
 
@@ -204,6 +205,18 @@ def extract_pod_company(vykaz: dict, sablona: dict) -> dict:
     }
 
 
+def extract_micro_company(vykaz: dict, sablona: dict) -> dict:
+    assets, liabilities, pnl = zip(sablona["tabulky"], vykaz["obsah"]["tabulky"])
+    value = lambda table, **row: table_row_value(*table, col_idx=0, **row)
+    return {
+        "assets": round(value(assets, prefix="SPOLU MAJETOK"), 2),
+        "equity": round(value(liabilities, code="A."), 2),
+        "bank_loans": round(value(liabilities, code="B.III.") + value(liabilities, code="B.VI."), 2),
+        "revenues": round(value(pnl, prefix="Výnosy z hospodárskej činnosti spolu"), 2),
+        "net_result": round(value(pnl, prefix="Výsledok hospodárenia za účtovné obdobie po zdanení"), 2),
+    }
+
+
 def city_statements(ruz_id: int, ico: str, stored: bool) -> tuple[list[dict], list[dict]]:
     """Individual and consolidated statements of a city, the latest filed for every year."""
     uj = entity(ruz_id, ico, stored)
@@ -275,10 +288,13 @@ def entity_rows(entities: list[dict], stored: bool) -> list[dict]:
             vs = list(pool.map(lambda vid: ruz_json(f"uctovny-vykaz?id={vid}", f"uv_{vid}", stored), vids))
 
         if ent["kind"] == "company":
-            pod_v = next((v for v in vs if v.get("idSablony") == POD_TEMPLATE and v.get("obsah", {}).get("tabulky")), None)
-            if not pod_v:
-                raise Rejected(f"missing Úč POD statement for {ent['name']} ({year})")
-            metrics = extract_pod_company(pod_v, template(POD_TEMPLATE, stored))
+            by_template = {v.get("idSablony"): v for v in vs if v.get("obsah", {}).get("tabulky")}
+            if POD_TEMPLATE in by_template:
+                metrics = extract_pod_company(by_template[POD_TEMPLATE], template(POD_TEMPLATE, stored))
+            elif MICRO_TEMPLATE in by_template:
+                metrics = extract_micro_company(by_template[MICRO_TEMPLATE], template(MICRO_TEMPLATE, stored))
+            else:
+                raise Rejected(f"missing Úč POD or Úč MUJ statement for {ent['name']} ({year})")
         else:
             bal_v = next((v for v in vs if v.get("idSablony") == INDIV_BALANCE and v.get("obsah", {}).get("tabulky")), None)
             pnl_v = next((v for v in vs if v.get("idSablony") == INDIV_PNL and v.get("obsah", {}).get("tabulky")), None)

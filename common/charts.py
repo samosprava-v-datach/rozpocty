@@ -1,7 +1,13 @@
 """Slovak number formats, charts and tables. The same for every city."""
 
 from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
 from html import escape
+
+
+def millions(value: float, decimals: int) -> Decimal:
+    """Rounded half up. 715 000 is 0.72 million, a float gives 0.71."""
+    return (Decimal(str(value)) / 1_000_000).quantize(Decimal(1).scaleb(-decimals), ROUND_HALF_UP)
 
 
 def eur(value: float, decimals: int = 0) -> str:
@@ -11,9 +17,8 @@ def eur(value: float, decimals: int = 0) -> str:
 
 
 def eur_m(value: float, decimals: int = 1, signed: bool = False) -> str:
-    m = value / 1_000_000
-    prefix = "+" if signed and m > 0 else "−" if m < 0 else ""
-    body = f"{abs(m):,.{decimals}f}".replace(",", "\u00a0").replace(".", ",")
+    prefix = "+" if signed and value > 0 else "−" if value < 0 else ""
+    body = f"{abs(millions(value, decimals)):,}".replace(",", "\u00a0").replace(".", ",")
     return f"{prefix}{body}\u00a0mil.\u00a0€"
 
 
@@ -120,7 +125,7 @@ def signed_num(value: float) -> str:
 
 
 def bar_label(value: float, decimals: int, signed: bool = False) -> str:
-    return f"{value / 1e6:{'+' if signed else ''}.{decimals}f}".replace("-", "−").replace(".", ",")
+    return f"{millions(value, decimals):{'+' if signed else ''}}".replace("-", "−").replace(".", ",")
 
 
 def paragraphs(text: str | list[str] | None, cls: str = "") -> str:

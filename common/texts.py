@@ -158,7 +158,7 @@ def defaults(c: SimpleNamespace) -> dict:
         "companies_text": "",
         "group_text": (
             "Mesto zostavuje aj konsolidovanú závierku, v ktorej je spolu so svojimi školami, organizáciami a firmami, ktoré ovláda. "
-            f"Na konci roka {last['year']} mali všetci dokopy bankové úvery <strong>{eur_m(kons_last['bank_loans'], 1)}</strong>, "
+            f"Na konci roka {last['year']} mali spolu bankové úvery <strong>{eur_m(kons_last['bank_loans'], 1)}</strong>, "
             f"z toho samotné mesto {eur_m(last['bank_loans'], 1)}. Ich majetok mal hodnotu <strong>{eur_m(kons_last['assets'], 1)}</strong>."
         ),
         "group_note": "Po kliknutí na názov firmy alebo organizácie sa otvoria jej závierky v RÚZ.",

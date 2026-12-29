@@ -10,10 +10,15 @@ sys.path.insert(0, str(ROOT))
 
 import build  # noqa: E402
 import compare  # noqa: E402
+from cities.banska_bystrica import collect as banska_bystrica  # noqa: E402
 from cities.bratislava import collect as bratislava  # noqa: E402
 from cities.kosice import collect as kosice  # noqa: E402
+from cities.nitra import collect as nitra  # noqa: E402
+from cities.presov import collect as presov  # noqa: E402
+from cities.trencin import collect as trencin  # noqa: E402
 from cities.trnava import collect as trnava  # noqa: E402
-from common import checks, official as typed, register  # noqa: E402
+from cities.zilina import collect as zilina  # noqa: E402
+from common import charts, checks, official as typed, register  # noqa: E402
 
 COMPARISON = build.load(ROOT / "data" / "comparison.json")
 
@@ -67,11 +72,16 @@ class Pages(unittest.TestCase):
             "bratislava": ("232,2\u00a0mil.", "45,91\u00a0%", "457,6\u00a0mil.", "Dopravný podnik Bratislava", "../trnava/"),
             "kosice": ("67,2\u00a0mil.", "24,00\u00a0%", "92,2\u00a0mil.", "Dopravný podnik mesta Košice", "../bratislava/"),
             "trnava": ("26,9\u00a0mil.", "31,19\u00a0%", "STEFE Trnava, s. r. o.", "Revitalizácia verejných priestranstiev", "../bratislava/"),
+            "nitra": ("15,6\u00a0mil.", "13,50\u00a0%", "28,3\u00a0mil.", "Nitrianska teplárenská spoločnosť", "../zilina/"),
+            "trencin": ("17,8\u00a0mil.", "23,57\u00a0%", "30,8\u00a0mil.", "Trenčianska parkovacia spoločnosť", "../nitra/"),
+            "zilina": ("24,5\u00a0mil.", "22,26\u00a0%", "29,6\u00a0mil.", "Dopravný podnik mesta Žiliny", "../presov/"),
+            "banska-bystrica": ("20,1\u00a0mil.", "20,40\u00a0%", "23,7\u00a0mil.", "Dopravný podnik mesta Banská Bystrica", "../trencin/"),
+            "presov": ("35,8\u00a0mil.", "31,41\u00a0%", "33,7\u00a0mil.", "FUTBAL TATRAN ARÉNA", "../banska-bystrica/"),
         }
         modules = {m.CITY.slug: m for m in build.city_modules().values()}
         names = {slug: m.CITY.genitive for slug, m in modules.items()}
         for name, figures in expected.items():
-            html = build.render_city(modules[name].CITY, *city(name), COMPARISON, modules[name].texts, names)
+            html = build.render_city(modules[name].CITY, *city(name.replace("-", "_")), COMPARISON, modules[name].texts, names)
             for figure in figures:
                 with self.subTest(city=name, figure=figure):
                     self.assertIn(figure, html)
@@ -94,6 +104,19 @@ class Pages(unittest.TestCase):
         newer = {**COMPARISON, "peers": {"year": legal["year"] + 1, "cities": cities}}
         compare.add_legal_debt(newer["peers"], legal)
         self.assertNotIn("Ukazovateľ podľa zákona", build.render_overview(newer, []))
+
+    def test_overview_links_every_regional_capital(self) -> None:
+        cities = [(m.CITY, build.load(folder / "finance.json")) for folder, m in build.city_modules().items()]
+        html = build.render_overview(COMPARISON, cities)
+        for peer in COMPARISON["peers"]["cities"]:
+            with self.subTest(city=peer["slug"]):
+                # headline figure, name in the chart and footer
+                self.assertEqual(html.count(f'href="{peer["slug"]}/"'), 3)
+
+    def test_millions_are_rounded_half_up(self) -> None:
+        self.assertEqual(charts.eur_m(715_000, 2), "0,72\u00a0mil.\u00a0€")
+        self.assertEqual(charts.eur_m(-1_250_000, 1), "−1,3\u00a0mil.\u00a0€")
+        self.assertEqual(charts.bar_label(1_250_000, 1, signed=True), "+1,3")
 
     def test_misspelled_text_is_reported(self) -> None:
         finance, official = city("trnava")
@@ -150,6 +173,41 @@ class Kosice(unittest.TestCase):
         self.official["budget"]["totals"]["expenses"]["approved"] += 2_000_000
         with self.assertRaises(checks.Rejected):
             typed.build_budget(self.official)
+
+
+class DebtByLaw(unittest.TestCase):
+    """The cities whose debt by law is typed in from their documents and checked against the balance sheet."""
+
+    CITIES = {"banska_bystrica": banska_bystrica, "nitra": nitra, "presov": presov, "trencin": trencin, "zilina": zilina}
+
+    def test_wrong_debt_or_ratio_is_rejected(self) -> None:
+        for name, module in self.CITIES.items():
+            finance, official = city(name)
+            module.check_official(official, finance["individual"])
+            for i, row in enumerate(official["statutory_debt"]["rows"]):
+                for field, change in (("debt", 50_000), ("debt_pct", 0.5)):
+                    wrong = copy.deepcopy(official)
+                    wrong["statutory_debt"]["rows"][i][field] += change
+                    with self.subTest(city=name, year=row["year"], field=field), self.assertRaisesRegex(checks.Rejected, str(row["year"])):
+                        module.check_official(wrong, finance["individual"])
+
+    def test_loans_of_controlled_companies_explain_the_consolidated_loans(self) -> None:
+        not_controlled = {
+            "banska_bystrica": {"STEFE Banská Bystrica, a. s.", "Dopravný podnik mesta Banská Bystrica, a. s."},
+            "nitra": set(),
+            "presov": {"SPRAVBYTKOMFORT, a. s., Prešov"},
+            "trencin": {"Trenčianske vodárne a kanalizácie, a. s."},
+            "zilina": {"Severoslovenské vodárne a kanalizácie, a. s."},
+        }
+        for name, left_out in not_controlled.items():
+            with self.subTest(city=name):
+                finance, _ = city(name)
+                self.assertLessEqual(left_out, {e["name"] for e in finance["entities"]})
+                own, group = finance["individual"][-1], finance["consolidated"][-1]
+                companies = sum(e["bank_loans"] for e in finance["entities"] if e["name"] not in left_out)
+                # Prešov counts two car loans of its companies (22 972 euros) that are not bank loans in their statements
+                delta = 25_000 if name == "presov" else 100
+                self.assertAlmostEqual(own["bank_loans"] + companies, group["bank_loans"], delta=delta)
 
 
 class Trnava(unittest.TestCase):
