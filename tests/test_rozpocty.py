@@ -115,8 +115,18 @@ class Pages(unittest.TestCase):
         html = build.render_overview(COMPARISON, cities)
         for peer in COMPARISON["peers"]["cities"]:
             with self.subTest(city=peer["slug"]):
-                # headline figure, name in the chart and footer
-                self.assertEqual(html.count(f'href="{peer["slug"]}/"'), 3)
+                # headline figure and name in the chart
+                self.assertEqual(html.count(f'href="{peer["slug"]}/"'), 2)
+
+    def test_the_footer_does_not_grow_with_the_number_of_cities(self) -> None:
+        cities = [m.CITY for m in build.city_modules().values()]
+        for city_ in cities:
+            footer = build.footer_links(city_)
+            with self.subTest(city=city_.slug):
+                self.assertFalse([other.slug for other in cities if f'href="../{other.slug}/"' in footer])
+                self.assertIn('href="../"', footer)
+                self.assertIn(f"byvanie/{city_.slug}/", footer)
+                self.assertEqual(f"{city_.slug}-crzp/" in footer, city_.slug in ("bratislava", "trnava"))
 
     def test_millions_are_rounded_half_up(self) -> None:
         self.assertEqual(charts.eur_m(715_000, 2), "0,72\u00a0mil.\u00a0€")
