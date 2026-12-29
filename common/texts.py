@@ -12,7 +12,7 @@ RUZ_ENTITY_URL = "https://www.registeruz.sk/cruz-public/domain/accountingentity/
 PRIVACY = (
     "<strong>Súkromie a GDPR.</strong> Na stránke sú len finančné výkazy právnických osôb (mesta, jeho organizácií a firiem, "
     "ako aj ďalších krajských miest) a súhrnné počty obyvateľov. Osobné údaje fyzických osôb tu nie sú. Stránka nepoužíva cookies. "
-    "Návštevnosť meriame nástrojom GoatCounter, ktorý nesleduje jednotlivé osoby. Stránka beží na službe GitHub Pages, ktorá spracúva "
+    "Návštevnosť meriame nástrojom GoatCounter, ktorý nesleduje jednotlivé osoby. Stránka beží na platforme GitHub Pages, ktorá spracúva "
     "IP adresy návštevníkov."
 )
 REVENUES = {
@@ -64,13 +64,13 @@ def defaults(c: SimpleNamespace) -> dict:
     source = f"<a href=\"{RUZ_ENTITY_URL.format(city.ruz_id)}\">"
 
     texts = {
-        "headline": f"{city.debt_word} {city.genitive} v roku {last['year']}: {eur_m(last['debt'], 1)}",
-        "description": f"Koľko {city.name} dlhuje, koľko investuje, odkiaľ má peniaze a ako hospodária mestské firmy. Všetko z oficiálnych údajov.",
+        "headline": f"Dlh {city.genitive} v roku {last['year']}: {eur_m(last['debt'], 1)}",
+        "description": f"Koľko {city.name} dlhuje, koľko investuje, odkiaľ má peniaze a ako hospodária mestské firmy. Údaje sú z oficiálnych zdrojov.",
         "lead": (
-            f"Na konci roka {last['year']} dlhovalo mesto <strong>{eur_m(last['debt'], 1)}</strong>, teda {eur(last['debt_per_capita'])} "
-            f"na každého obyvateľa s trvalým pobytom. Na konci roka {first['year']} to bolo {eur_m(first['debt'], 1)}. "
-            f"Ceny na Slovensku za ten čas vzrástli o {fmt_pct(c.price_growth * 100, 0)}. Podľa zákona smie dlh dosiahnuť najviac 60 % "
-            f"bežných príjmov predchádzajúceho roka, {city.name} bola v roku {legal['year']} na <strong>{fmt_pct(legal['debt_pct'], 2)}</strong>."
+            f"Na konci roka {last['year']} dlhovalo mesto <strong>{eur_m(last['debt'], 1)}</strong> ({eur(last['debt_per_capita'])} "
+            f"na obyvateľa s trvalým pobytom). Na konci roka {first['year']} to bolo {eur_m(first['debt'], 1)}. "
+            f"Ceny na Slovensku za ten čas vzrástli o {fmt_pct(c.price_growth * 100, 0)}. Dlh smie podľa zákona tvoriť najviac 60 % "
+            f"bežných príjmov predchádzajúceho roka. V roku {legal['year']} tvoril <strong>{fmt_pct(legal['debt_pct'], 2)}</strong>."
         ),
         "figures": [
             (f"dlh mesta na konci roka {last['year']} ({eur(last['debt_per_capita'])} na obyvateľa)", eur_m(last["debt"], 1)),
@@ -82,15 +82,15 @@ def defaults(c: SimpleNamespace) -> dict:
             "ministerstvo financií v Registri účtovných závierok (RÚZ), a z dokumentov mesta. Osobné údaje na stránke nie sú."
         ),
         "debt_text": (
-            f"Do roka musí mesto splatiť {eur_m(last['short_term_loans'], 1)}, zvyšných {eur_m(last['long_term_loans'], 1)} neskôr. "
-            f"Na úrokoch zaplatilo za rok {last['year']} <strong>{eur_m(last['interest_exp'], 1)}</strong>, "
-            f"najmenej v roku {min_int['year']} ({eur_m(min_int['interest_exp'], 1)})."
+            f"Do roka musí mesto splatiť {eur_m(last['short_term_loans'], 1)} a zvyšných {eur_m(last['long_term_loans'], 1)} neskôr. "
+            f"Úroky ho v roku {last['year']} stáli <strong>{eur_m(last['interest_exp'], 1)}</strong>. "
+            f"Od roku {first['year']} boli najnižšie v roku {min_int['year']} ({eur_m(min_int['interest_exp'], 1)})."
         ),
         "debt_note": f"Najviac peňazí na účtoch malo mesto na konci roka {peak_cash['year']} ({eur_m(peak_cash['cash'], 1)}).",
         "limits_text": (
-            "Dlh sa podľa zákona porovnáva s bežnými príjmami za predchádzajúci rok. Od 50 % musí mesto prijať opatrenia na jeho zníženie, "
-            f"nad 60 % si už nesmie požičať. V roku {legal['year']} bol dlh na <strong>{fmt_pct(legal['debt_pct'], 2)}</strong>, "
-            f"od roku {c.limits[0]['year']} bol najvyššie v roku {peak_ratio['year']} ({fmt_pct(peak_ratio['debt_pct'], 2)})."
+            "Dlh sa podľa zákona porovnáva s bežnými príjmami za predchádzajúci rok. Keď dosiahne 50 %, mesto musí prijať opatrenia na jeho zníženie. "
+            f"Nad 60 % si už nesmie požičať. V roku {legal['year']} tvoril dlh <strong>{fmt_pct(legal['debt_pct'], 2)}</strong> týchto príjmov. "
+            f"Od roku {c.limits[0]['year']} bol podiel najvyšší v roku {peak_ratio['year']} ({fmt_pct(peak_ratio['debt_pct'], 2)})."
         ),
         "limits_note": "Podiel vypočítalo mesto podľa § 17 zákona č. 583/2004 Z. z.",
         "peers_text": (
@@ -98,8 +98,8 @@ def defaults(c: SimpleNamespace) -> dict:
             f"Medzi porovnávanými krajskými mestami ({len(c.peers)}) je to {'' if c.peer_rank == 1 else f'{c.peer_rank}. '}najvyšší podiel."
         ),
         "peers_note": (
-            "Percentá sme vypočítali z účtovných závierok miest v RÚZ, bez rezerv a opravných položiek vo výnosoch, preto sa líšia od zákonného "
-            "ukazovateľa. Bratislava a Košice odovzdávajú časť daní mestským častiam, ktorých výnosy ani dlhy v grafe nie sú."
+            "Percentá sme vypočítali z účtovných závierok miest v RÚZ, bez rezerv a opravných položiek vo výnosoch. "
+            "Zákonný ukazovateľ je iný, lebo sa počíta z bežných príjmov predchádzajúceho roka. Bratislava a Košice odovzdávajú časť daní mestským častiam, ktorých výnosy ani dlhy v grafe nie sú."
         ),
         "invest_text": (
             f"V rokoch {wave[0]['year']} až {last['year']} minulo mesto na investície (v rozpočte sú to kapitálové výdavky) "
@@ -125,11 +125,11 @@ def defaults(c: SimpleNamespace) -> dict:
         "revenues": REVENUES,
         "expenses": expenses(c),
         "taxes_text": "Podiel na dani z príjmov posiela mestu štát. Daň z nehnuteľností si mesto určuje a vyberá samo.",
-        "taxes_note": "Ide o peniaze, ktoré mesto v danom roku naozaj prijalo.",
+        "taxes_note": "V grafe a tabuľke sú peniaze, ktoré mesto v danom roku prijalo a zaplatilo.",
         "budget_total": "Výdavky spolu",
         "budget_revenue_total": "Príjmy spolu",
         "budget_text": "",
-        "programs_text": "V každej sume sú bežné aj kapitálové výdavky, investície uvádzame pod ňou aj samostatne.",
+        "programs_text": "V každej sume sú bežné aj kapitálové výdavky, samotné investície uvádzame pod ňou.",
         "items_text": "",
         "budget_note": "Percentá ukazujú, akú časť upraveného rozpočtu mesto už prijalo alebo minulo.",
         "watch_heading": "Mzdy, pokuty, záväzky a granty",
@@ -165,7 +165,7 @@ def defaults(c: SimpleNamespace) -> dict:
         "method": [
             f"<strong>Účtovná závierka a rozpočet.</strong> Výnosy, náklady, úvery a majetok sú zo závierok v {source}Registri účtovných závierok MF SR</a>. "
             "Účtovníci ich priraďujú k roku, s ktorým súvisia, aj keď sa platilo inokedy. Dane a investície sú z rozpočtov, v ktorých sú peniaze, "
-            "ktoré mesto naozaj prijalo a zaplatilo. Čísla z týchto dvoch zdrojov preto priamo neporovnávajte.",
+            "ktoré mesto prijalo a zaplatilo. Čísla z týchto dvoch zdrojov preto priamo neporovnávajte.",
             "<strong>Dlh na obyvateľa.</strong> Dlh k 31. decembru delíme počtom obyvateľov s trvalým pobytom.",
         ],
         "sources": f"{source}Register účtovných závierok MF SR ({city.name}, IČO {city.ico}, a mestské organizácie)</a> a dokumenty mesta",
@@ -180,7 +180,7 @@ def defaults(c: SimpleNamespace) -> dict:
         texts["budget_text"] = (
             f"Na investície si mesto na rok {c.budget['year']} schválilo {eur_m(cap['approved'], 1)} a počas roka túto sumu "
             f"{'znížilo' if cap['amended'] < cap['approved'] else 'zvýšilo'} na {eur_m(cap['amended'], 1)}. "
-            f"Do {day(c.until)} minulo {eur_m(cap['executed'], 1)}, teda {fmt_pct(cap['pct'], 1)}."
+            f"Do {day(c.until)} minulo {eur_m(cap['executed'], 1)} ({fmt_pct(cap['pct'], 1)})."
         )
     if c.results:
         result = c.results[-1]

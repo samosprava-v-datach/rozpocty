@@ -1,5 +1,4 @@
 import copy
-from dataclasses import replace
 from pathlib import Path
 import sys
 import tempfile
@@ -71,7 +70,7 @@ class Pages(unittest.TestCase):
         expected = {
             "bratislava": ("232,2\u00a0mil.", "45,91\u00a0%", "457,6\u00a0mil.", "Dopravný podnik Bratislava", "../trnava/"),
             "kosice": ("67,2\u00a0mil.", "24,00\u00a0%", "92,2\u00a0mil.", "Dopravný podnik mesta Košice", "../bratislava/"),
-            "trnava": ("26,9\u00a0mil.", "31,19\u00a0%", "STEFE Trnava, s. r. o.", "Revitalizácia verejných priestranstiev", "../bratislava/"),
+            "trnava": ("27,3\u00a0mil.", "31,19\u00a0%", "STEFE Trnava, s. r. o.", "Revitalizácia verejných priestranstiev", "../bratislava/"),
             "nitra": ("15,6\u00a0mil.", "13,50\u00a0%", "28,3\u00a0mil.", "Nitrianska teplárenská spoločnosť", "../zilina/"),
             "trencin": ("17,8\u00a0mil.", "23,57\u00a0%", "30,8\u00a0mil.", "Trenčianska parkovacia spoločnosť", "../nitra/"),
             "zilina": ("24,5\u00a0mil.", "22,26\u00a0%", "29,6\u00a0mil.", "Dopravný podnik mesta Žiliny", "../presov/"),
@@ -91,11 +90,17 @@ class Pages(unittest.TestCase):
         for part in ("budget", "results", "fines", "entities"):
             del finance[part]
         base = next(m.CITY for m in build.city_modules().values() if m.CITY.slug == "trnava")
-        html = build.render_city(replace(base, debt_word="Dlh"), finance, {"documents": {}}, COMPARISON, lambda c: {}, {"trnava": "Trnavy"})
+        html = build.render_city(base, finance, {"documents": {}}, COMPARISON, lambda c: {}, {"trnava": "Trnavy"})
         self.assertIn("Dlh Trnavy v roku", html)
         for heading in ("Plnenie rozpočtu", "Prebytok alebo schodok", "Organizácia alebo firma"):
             self.assertNotIn(heading, html)
         self.assertNotIn("None", html)
+
+    def test_preposition_follows_the_spoken_number(self) -> None:
+        for number in ("4,2", "6,1", "16,4", "41,7", "64\u00a0735", "70", "157,3", "440\u00a0948"):
+            self.assertEqual(build.out_of(f"z {number} na"), f"zo {number} na")
+        for number in ("1,4", "3,4", "15,7", "23", "50,7", "80\u00a0386", "209,1", "1\u00a0400"):
+            self.assertEqual(build.out_of(f"zo {number} na"), f"z {number} na")
 
     def test_overview_leaves_out_legal_ratios_of_another_year(self) -> None:
         legal = build.load(ROOT / "data" / "official.json")["legal_debt"]

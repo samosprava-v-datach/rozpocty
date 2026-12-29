@@ -50,16 +50,16 @@ The links between the pages and the overview are made by `build.py`.
 
 ## Differences between the cities
 
-- **Debt.** Trnava shows bank loans. Bratislava shows the debt by law, which includes
-  repayable aid from the state and leaves out a loan of the National Development Fund II.
-  Košice shows it too. It includes a loan for roads that the balance sheet does not have among
-  bank loans, so it is higher than in the comparison of cities. Banská Bystrica, Nitra, Prešov,
-  Trenčín and Žilina show the debt by law as well. It differs from the balance sheet by loans for
-  EU projects, supplier loans, a housing loan or accrued interest. `official.json` of every city
-  names them and `check_official` rejects any other difference.
+- **Debt.** All cities show the debt by law. It differs from the bank loans in the balance
+  sheet by repayable aid from the state, supplier loans, loans for EU projects, a housing loan
+  or accrued interest. Bratislava leaves out a loan of the National Development Fund II.
+  Košice includes a loan for roads that the balance sheet does not have among bank loans, so
+  it is higher than in the comparison of cities. `official.json` of every city names the
+  differences and `check_official` rejects any other.
 - **Ratio by law.** Košice did not publish it for 2014 and 2017 and Nitra for 2014 to 2019, so it
   is calculated. Žilina left a supplier loan out in 2016 and 2017, its page adds it and quotes the
-  published ratios too.
+  published ratios too. Trnava left a supplier loan out in 2023, its page uses the ratio of the
+  city controller and quotes the published one.
 - **Provisions.** Bratislava cancels and creates them again every year, which adds the same
   money to revenues and expenses. Banská Bystrica did it up to 2018. Their pages leave them out
   (`without_provisions`). The comparison of cities leaves them out for all.
@@ -67,8 +67,8 @@ The links between the pages and the overview are made by `build.py`.
   the other cities include them.
 - **Names.** The shared sentences have feminine verbs. The pages of Košice, Prešov and Trenčín
   replace them.
-- **Boroughs.** Bratislava and Košice have boroughs with their own accounts. The page of
-  Trnava does not compare it with them.
+- **Boroughs.** Bratislava and Košice have boroughs with their own accounts, so
+  their ratios in the comparison are only roughly comparable. The page of Trnava says so.
 
 ## Design
 

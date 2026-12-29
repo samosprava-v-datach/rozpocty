@@ -1,6 +1,6 @@
 """What build.py needs to know about a city, and the figures its texts can use."""
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import date
 from html import escape
 from types import SimpleNamespace
@@ -13,7 +13,6 @@ class City:
     genitive: str  # rozpočet Trnavy
     ico: str
     ruz_id: int
-    debt_word: str = "Dlh"  # what finance.json has in "debt"
     decimals: int = 1  # decimal places of millions above the columns
     # Leave provisions out of revenues and expenses. For cities that cancel and create them again
     # every year, which would hide how the revenues change.
@@ -22,7 +21,6 @@ class City:
     fines_name: str = "Zaplatené pokuty"
     fines_in_thousands: bool = False
     items_name: str = "Program"  # what a row of the table of investments is
-    peers_left_out: tuple[str, ...] = field(default=())
 
 
 def context(city: City, finance: dict, official: dict, comparison: dict) -> SimpleNamespace:
@@ -40,7 +38,7 @@ def context(city: City, finance: dict, official: dict, comparison: dict) -> Simp
         )
     first, last = indiv[0], indiv[-1]
     prices = {int(year): value for year, value in comparison["prices"].items()}
-    peers = [c for c in comparison["peers"]["cities"] if c["slug"] not in city.peers_left_out]
+    peers = comparison["peers"]["cities"]
     budget = finance.get("budget")
     return SimpleNamespace(
         city=city,

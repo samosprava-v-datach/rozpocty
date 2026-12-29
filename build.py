@@ -5,6 +5,7 @@ from html import escape
 from importlib import import_module
 import json
 from pathlib import Path
+import re
 
 from common.charts import (
     bar_label, breakdown_bars, budget_list, columns, day, eur, eur_k, eur_m, fmt_pct, key, paragraphs, signed_num, table,
@@ -135,17 +136,17 @@ def scroll_table(head: list[str], rows: str) -> str:
 
 
 def debt_section(c, t: dict, pages: dict[str, str]) -> str:
-    city, word = c.city, c.city.debt_word
+    city = c.city
     million = lambda field, signed=False: lambda r: bar_label(r[field], city.decimals, signed)
     period = f"v rokoch {c.first['year']} až {c.last['year']}"
     ratio = {r["year"]: r["debt_pct"] for r in c.limits}
     debt_chart = yearly(
         c.indiv,
-        f"{word} a peniaze na bankových účtoch mesta {city.name} {period}.",
+        f"Dlh a peniaze na bankových účtoch mesta {city.name} {period}.",
         pair("debt", "cash"),
         million("debt"),
         lambda r: (
-            f"{r['year']}: {word.lower()} {eur_m(r['debt'], 1)} ({eur(r['debt_per_capita'])} na obyvateľa), "
+            f"{r['year']}: dlh {eur_m(r['debt'], 1)} ({eur(r['debt_per_capita'])} na obyvateľa), "
             f"peniaze na účtoch {eur_m(r['cash'], 1)}"
         ),
         low=False,
@@ -173,9 +174,8 @@ def debt_section(c, t: dict, pages: dict[str, str]) -> str:
             f"rozostavaný majetok (042) {eur_m(r['tangible_wip'], 1)}"
         ),
     )
-    per_head = "Dlh na obyvateľa" if word == "Dlh" else "Úver na obyvateľa"
     debt_table = table(
-        ["Rok", word, "Zákonný ukazovateľ", per_head, "Peniaze na účtoch", "Rozostavané (042)", "Úroky"],
+        ["Rok", "Dlh", "Zákonný ukazovateľ", "Dlh na obyvateľa", "Peniaze na účtoch", "Rozostavané (042)", "Úroky"],
         [
             [
                 str(r["year"]),
@@ -211,11 +211,10 @@ def debt_section(c, t: dict, pages: dict[str, str]) -> str:
                 paragraphs(t["result_note"], "note"),
             ]
         )
-    change = "zmena dlhu za rok" if word == "Dlh" else "zmena bankových úverov za rok"
     return section(
-        f"{word}, limity a investície",
+        "Dlh, limity a investície",
         paragraphs(t["debt_text"]),
-        key(("a", f"{word.lower()} (čísla nad stĺpcami v mil. €)"), ("b", "peniaze na bankových účtoch")),
+        key(("a", "dlh (čísla nad stĺpcami v mil. €)"), ("b", "peniaze na bankových účtoch")),
         debt_chart,
         paragraphs(t["debt_note"], "note"),
         "<h3>Ako blízko je mesto k zákonným limitom</h3>",
@@ -226,9 +225,9 @@ def debt_section(c, t: dict, pages: dict[str, str]) -> str:
         paragraphs(t["peers_text"]),
         peer_bars(c.peers, city.slug, pages),
         paragraphs(t["peers_note"], "note"),
-        "<h3>Požičiava si mesto na investície alebo na prevádzku?</h3>",
+        "<h3>Investície a zmena dlhu</h3>",
         paragraphs(t["invest_text"]),
-        key(("a", "kapitálové výdavky (čísla nad stĺpcami v mil. €)"), ("b", change)),
+        key(("a", "kapitálové výdavky (čísla nad stĺpcami v mil. €)"), ("b", "zmena dlhu za rok")),
         invest_chart,
         debt_table,
         result,
@@ -331,7 +330,7 @@ def budget_section(c, t: dict) -> str:
     top = max(p["executed"] for p in budget["programs"]) or 1.0
     programs = "<ul class=\"bars\">" + "".join(
         f"<li><span>{escape(p['name'])}"
-        f"<span class=\"sub\">schválené {eur_m(p['approved'], 1)}, po úprave {eur_m(p['amended'], 1)}, minuté na {fmt_pct(p['pct'], 1)}</span></span>"
+        f"<span class=\"sub\">schválené {eur_m(p['approved'], 1)}, po úprave {eur_m(p['amended'], 1)}, vyčerpané na {fmt_pct(p['pct'], 1)}</span></span>"
         f"<span class=\"track\"><i class=\"a\" style=\"width:{p['executed'] / top * 100:.1f}%\"></i></span>"
         f"<b>{eur_m(p['executed'], 1)}<span class=\"sub\">investície {eur_m(p['capital']['executed'], 1)}</span></b></li>"
         for p in budget["programs"]
@@ -462,6 +461,15 @@ def companies_section(c, t: dict) -> str:
     )
 
 
+def out_of(html: str) -> str:
+    """Slovak "z" is "zo" before a number read with s or š first: 4, 6, 7, 14, 16, 17, 40 to 49, 60 to 79, 100 to 199, 400..."""
+    return re.sub(
+        r"\bzo? (?=(\d+))",
+        lambda m: "zo " if re.fullmatch(r"[467]|1[467]|[467]\d{1,2}|1\d\d", m[1]) else "z ",
+        html,
+    )
+
+
 def render_city(city: City, finance: dict, official: dict, comparison: dict, texts, names: dict[str, str]) -> str:
     """names: slug and genitive of every city that has a page."""
     c = context(city, finance, official, comparison)
@@ -489,6 +497,7 @@ def render_city(city: City, finance: dict, official: dict, comparison: dict, tex
             f"<section id=\"metodika\" class=\"text\">\n<h2>Ako údaje čítať</h2>\n<ul>{method}</ul>\n</section>",
         ]
     )
+    body = out_of(body)
     links = "<li><a href=\"../\">Rozpočty a dlhy miest</a></li>" + "".join(
         f"<li><a href=\"{url}\">Rozpočet a dlh {names[slug]}</a></li>" for slug, url in others.items()
     )
@@ -500,7 +509,7 @@ def render_overview(comparison: dict, cities: list[tuple[City, dict]]) -> str:
     top, low = peers[0], peers[-1]
     pages = {city.slug: f"{city.slug}/" for city, _ in cities}
     figures = "".join(
-        f"<div><dt><a href=\"{city.slug}/\">Rozpočet a dlh {city.genitive}</a>: {city.debt_word.lower()} na konci roka {last['year']} "
+        f"<div><dt><a href=\"{city.slug}/\">Rozpočet a dlh {city.genitive}</a>: dlh na konci roka {last['year']} "
         f"({eur(last['debt_per_capita'])} na obyvateľa)</dt><dd>{eur_m(last['debt'], 1)}</dd></div>"
         for city, last in ((city, finance["individual"][-1]) for city, finance in cities)
     )
@@ -528,7 +537,7 @@ def render_overview(comparison: dict, cities: list[tuple[City, dict]]) -> str:
 <section>
 <h2>Dlh miest v pomere k ich výnosom ({year})</h2>
 {legal_bars(peers, pages) if legal else peer_bars(peers, "", pages)}
-<p class="note">Dlh sú bankové úvery a pôžičky od štátu na konci roka {year}. Porovnávame ho s výnosmi mesta za celý rok, bez rezerv a opravných položiek.{"" if legal else " Nie je to ukazovateľ podľa zákona."} Bratislava a Košice odovzdávajú časť daní mestským častiam, ktorých výnosy ani dlhy v grafe nie sú, preto sa s ostatnými mestami dajú porovnať iba približne. Sumy v úvode a na stránkach miest sa môžu od grafu líšiť, lebo pri väčšine miest ide o dlh podľa zákona. Najväčší rozdiel majú Košice, kde doň patrí aj úver na opravu ciest, ktorý v súvahe nie je medzi bankovými úvermi.</p>
+<p class="note">Dlh sú bankové úvery a pôžičky od štátu na konci roka {year}. Porovnávame ho s výnosmi mesta za celý rok, bez rezerv a opravných položiek.{"" if legal else " Nie je to ukazovateľ podľa zákona."} Bratislava a Košice odovzdávajú časť daní mestským častiam, ktorých výnosy ani dlhy v grafe nie sú, preto sa s ostatnými mestami dajú porovnať iba približne. Sumy v úvode a na stránkach miest sa môžu od grafu líšiť, lebo je to dlh podľa zákona. Najväčší rozdiel majú Košice, do ktorých dlhu patrí aj úver na opravu ciest, ktorý v súvahe nie je medzi bankovými úvermi.</p>
 {legal_note}
 {scroll_table(head, rows)}
 </section>

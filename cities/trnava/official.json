@@ -15,24 +15,80 @@
     "budget_2026": {
       "title": "Rozpočet mesta Trnava na roky 2026 – 2028",
       "url": "https://www.trnava.sk/content/files/podstr/rozpocet2026-2028.pdf"
+    },
+    "account_2014": {
+      "title": "Záverečný účet mesta Trnava za rok 2014",
+      "url": "https://www.trnava.sk/userfiles/download/attachment/zaverecny_ucet_hodnotiaca_sprava_2014_final.pdf"
+    },
+    "account_2015": {
+      "title": "Záverečný účet mesta Trnava za rok 2015",
+      "url": "https://www.trnava.sk/userfiles/download/attachment2/zaverecny_ucet_hodnotiaca_sprava_2015_1.pdf"
+    },
+    "account_2016": {
+      "title": "Záverečný účet mesta Trnava za rok 2016",
+      "url": "https://www.trnava.sk/userfiles/file/Z%C3%A1vere%C4%8Dn%C3%BD%20%C3%BA%C4%8Det_2016_2.pdf"
+    },
+    "account_2017": {
+      "title": "Záverečný účet mesta Trnava za rok 2017",
+      "url": "https://www.trnava.sk/userfiles/file/Zaverecny%20ucet%20Mesta%20Trnava.pdf"
+    },
+    "account_2018": {
+      "title": "Záverečný účet mesta Trnava za rok 2018",
+      "url": "https://www.trnava.sk/userfiles/file/Z%C3%A1vere%C4%8Dn%C3%BD%20%C3%BA%C4%8Det%20mesta_2018(2).pdf"
+    },
+    "account_2019": {
+      "title": "Záverečný účet mesta Trnava za rok 2019",
+      "url": "https://www.trnava.sk/userfiles/file/Z%C3%81VERE%C4%8CN%C3%9D%20%C3%9A%C4%8CET_2019.pdf"
+    },
+    "controller_2020": {
+      "title": "Stanovisko hlavnej kontrolórky k záverečnému účtu za rok 2020",
+      "url": "https://www.trnava.sk/content/files/Kontrolor/Odborn%C3%A9%20stanovisko%20HK%20k%20n%C3%A1vrhu%20Z%C3%A1vere%C4%8Dn%C3%A9ho%20%C3%BA%C4%8Dtu%20mesta%20Trnava%20za%20rok%202020.pdf"
+    },
+    "controller_2021": {
+      "title": "Stanovisko hlavnej kontrolórky k záverečnému účtu za rok 2021",
+      "url": "https://www.trnava.sk/content/files/Kontrolor/Odborn%C3%A9%20stanovisko%20HK%20k%20n%C3%A1vrhu%20Z%C3%A1vere%C4%8Dn%C3%A9ho%20%C3%BA%C4%8Dtu%20mesta%20za%20rok%202021.pdf"
+    },
+    "controller_2022": {
+      "title": "Stanovisko hlavnej kontrolórky k záverečnému účtu za rok 2022",
+      "url": "https://www.trnava.sk/content/files/transparentnost/zaverecnyucet2022_HK.pdf"
+    },
+    "controller_2023": {
+      "title": "Stanovisko hlavnej kontrolórky k záverečnému účtu za rok 2023",
+      "url": "https://www.trnava.sk/content/files/transparentnost/zaverecnyucet2023_HK.pdf"
+    },
+    "account_2023": {
+      "title": "Záverečný účet mesta Trnava za rok 2023",
+      "url": "https://www.trnava.sk/content/files/transparentnost/zaverecnyucet2023_HS(2).pdf"
+    },
+    "archive": {
+      "title": "Záverečné účty mesta Trnava",
+      "url": "https://www.trnava.sk/stranka/zaverecny-ucet-mesta"
+    },
+    "residents": {
+      "title": "Počet obyvateľov s trvalým pobytom k 31. 12., Štatistický úrad SR",
+      "url": "https://statdata.statistics.sk/public/api/dc/opendata/cube/dataset/om7012rr/rows/e_nuts15,SOURCE_ORDER,SK0217506745/columns/e_year,SOURCE_ORDER,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025/context/e_sex,SOURCE_ORDER,TOTAL~e_indic,SOURCE_ORDER,U_OM_0005~e_unit,SOURCE_ORDER,UNIT_PERS?lang=SK&type=CSV"
     }
   },
   "statutory_debt": {
-    "note": "base: current revenues of the previous year including budgetary organisations. 2014: controller_2024 p. 12; 2015 to 2025: controller_2025 p. 16.",
+    "note": "debt: debt by law in euros, PDF pages: account_2014 p. 156, account_2015 p. 161, account_2016 p. 199, account_2017 p. 197, account_2018 p. 220, account_2019 p. 177, controller_2020 p. 9, controller_2021 p. 10, controller_2022 p. 10, 2023 (15575888.11 + 678600) account_2023 p. 41 and controller_2023 p. 9, 2024 (20477541.30 + 498600) controller_2024 p. 11, 2025 (26905129.80 + 427380) controller_2025 p. 14. supplier_credit: purchase of real estate from the state railways (ŽSR), not among bank loans in the balance sheet. The closing account of 2023 left it out and has 20.54 %, the controller counts it. base: current revenues of the previous year including budgetary organisations. 2014: controller_2024 p. 12; 2015 to 2025: controller_2025 p. 16.",
     "rows": [
-      {"year": 2014, "base": 40944119.00, "debt_pct": 29.19, "service_pct": 4.78},
-      {"year": 2015, "base": 41614184.00, "debt_pct": 24.87, "service_pct": 5.26},
-      {"year": 2016, "base": 44160963.00, "debt_pct": 19.81, "service_pct": 4.79},
-      {"year": 2017, "base": 49197123.00, "debt_pct": 17.44, "service_pct": 5.20},
-      {"year": 2018, "base": 52193163.00, "debt_pct": 15.40, "service_pct": 5.37},
-      {"year": 2019, "base": 55463795.00, "debt_pct": 16.22, "service_pct": 5.18},
-      {"year": 2020, "base": 60123085.00, "debt_pct": 18.34, "service_pct": 5.61},
-      {"year": 2021, "base": 65886008.00, "debt_pct": 13.45, "service_pct": 5.05},
-      {"year": 2022, "base": 70220855.00, "debt_pct": 22.94, "service_pct": 3.98},
-      {"year": 2023, "base": 75838506.00, "debt_pct": 21.43, "service_pct": 4.63},
-      {"year": 2024, "base": 84668649.00, "debt_pct": 24.77, "service_pct": 6.27},
-      {"year": 2025, "base": 87628043.26, "debt_pct": 31.19, "service_pct": 6.65}
+      {"year": 2014, "debt": 11951502, "supplier_credit": 0, "base": 40944119.00, "debt_pct": 29.19, "service_pct": 4.78},
+      {"year": 2015, "debt": 10349076, "supplier_credit": 0, "base": 41614184.00, "debt_pct": 24.87, "service_pct": 5.26},
+      {"year": 2016, "debt": 8746650, "supplier_credit": 0, "base": 44160963.00, "debt_pct": 19.81, "service_pct": 4.79},
+      {"year": 2017, "debt": 8581277, "supplier_credit": 0, "base": 49197123.00, "debt_pct": 17.44, "service_pct": 5.20},
+      {"year": 2018, "debt": 8037358, "supplier_credit": 0, "base": 52193163.00, "debt_pct": 15.40, "service_pct": 5.37},
+      {"year": 2019, "debt": 8998893, "supplier_credit": 0, "base": 55463795.00, "debt_pct": 16.22, "service_pct": 5.18},
+      {"year": 2020, "debt": 11028536, "supplier_credit": 0, "base": 60123085.00, "debt_pct": 18.34, "service_pct": 5.61},
+      {"year": 2021, "debt": 8859344, "supplier_credit": 0, "base": 65886008.00, "debt_pct": 13.45, "service_pct": 5.05},
+      {"year": 2022, "debt": 16106275, "supplier_credit": 0, "base": 70220855.00, "debt_pct": 22.94, "service_pct": 3.98},
+      {"year": 2023, "debt": 16254488.11, "published_pct": 20.54, "supplier_credit": 678600, "base": 75838506.00, "debt_pct": 21.43, "service_pct": 4.63},
+      {"year": 2024, "debt": 20976141.3, "supplier_credit": 498600, "base": 84668649.00, "debt_pct": 24.77, "service_pct": 6.27},
+      {"year": 2025, "debt": 27332509.8, "supplier_credit": 427380, "base": 87628043.26, "debt_pct": 31.19, "service_pct": 6.65}
     ]
+  },
+  "residents": {
+    "note": "Residents with permanent residence on 31 December, Statistical Office, cube om7012rr, indicator U_OM_0005. The census of 2021 lowered the number.",
+    "rows": {"2014": 65713, "2015": 65596, "2016": 65536, "2017": 65382, "2018": 65207, "2019": 65033, "2020": 64735, "2021": 63194, "2022": 62806, "2023": 62955, "2024": 63180, "2025": 63184}
   },
   "budget_result": {
     "note": "Current and capital budget without financial operations, after the statutory adjustment. controller_2025 p. 6.",

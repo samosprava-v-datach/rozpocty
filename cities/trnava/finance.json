@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "individual": [
     {
       "year": 2014,
@@ -34,9 +34,9 @@
       "other_exp": 1991998.96,
       "interest_exp": 409301.64,
       "net_result": 1870768.89,
-      "debt": 11951501.69,
-      "residents": 64734,
-      "debt_per_capita": 184.62,
+      "debt": 11951502,
+      "residents": 65713,
+      "debt_per_capita": 181.87,
       "debt_change": null
     },
     {
@@ -72,10 +72,10 @@
       "other_exp": 1417356.08,
       "interest_exp": 343819.12,
       "net_result": 909476.75,
-      "debt": 10349075.97,
-      "residents": 64525,
-      "debt_per_capita": 160.39,
-      "debt_change": -1602425.72
+      "debt": 10349076,
+      "residents": 65596,
+      "debt_per_capita": 157.77,
+      "debt_change": -1602426
     },
     {
       "year": 2016,
@@ -110,10 +110,10 @@
       "other_exp": 1239449.27,
       "interest_exp": 287244.57,
       "net_result": 3351522.97,
-      "debt": 8746650.25,
-      "residents": 64399,
-      "debt_per_capita": 135.82,
-      "debt_change": -1602425.72
+      "debt": 8746650,
+      "residents": 65536,
+      "debt_per_capita": 133.46,
+      "debt_change": -1602426
     },
     {
       "year": 2017,
@@ -148,10 +148,10 @@
       "other_exp": 1362800.43,
       "interest_exp": 260164.53,
       "net_result": 3793455.95,
-      "debt": 8581277.35,
-      "residents": 64168,
-      "debt_per_capita": 133.73,
-      "debt_change": -165372.9
+      "debt": 8581277,
+      "residents": 65382,
+      "debt_per_capita": 131.25,
+      "debt_change": -165373
     },
     {
       "year": 2018,
@@ -186,10 +186,10 @@
       "other_exp": 1574123.46,
       "interest_exp": 221994.12,
       "net_result": 3531554.3,
-      "debt": 8049502.29,
-      "residents": 63918,
-      "debt_per_capita": 125.93,
-      "debt_change": -531775.06
+      "debt": 8037358,
+      "residents": 65207,
+      "debt_per_capita": 123.26,
+      "debt_change": -543919
     },
     {
       "year": 2019,
@@ -224,10 +224,10 @@
       "other_exp": 1514285.63,
       "interest_exp": 184823.07,
       "net_result": 4817450.99,
-      "debt": 9007963.36,
-      "residents": 63755,
-      "debt_per_capita": 141.29,
-      "debt_change": 958461.07
+      "debt": 8998893,
+      "residents": 65033,
+      "debt_per_capita": 138.37,
+      "debt_change": 961535
     },
     {
       "year": 2020,
@@ -262,10 +262,10 @@
       "other_exp": 1444669.46,
       "interest_exp": 161349.76,
       "net_result": 7967106.03,
-      "debt": 9573280.01,
-      "residents": 63412,
-      "debt_per_capita": 150.97,
-      "debt_change": 565316.65
+      "debt": 11028536,
+      "residents": 64735,
+      "debt_per_capita": 170.36,
+      "debt_change": 2029643
     },
     {
       "year": 2021,
@@ -300,10 +300,10 @@
       "other_exp": 1651347.29,
       "interest_exp": 141192.67,
       "net_result": 6929568.05,
-      "debt": 7402432.21,
-      "residents": 62786,
-      "debt_per_capita": 117.9,
-      "debt_change": -2170847.8
+      "debt": 8859344,
+      "residents": 63194,
+      "debt_per_capita": 140.19,
+      "debt_change": -2169192
     },
     {
       "year": 2022,
@@ -338,10 +338,10 @@
       "other_exp": 1875951.42,
       "interest_exp": 132190.35,
       "net_result": 2113212.06,
-      "debt": 14655358.36,
-      "residents": 62397,
-      "debt_per_capita": 234.87,
-      "debt_change": 7252926.15
+      "debt": 16106275,
+      "residents": 62806,
+      "debt_per_capita": 256.44,
+      "debt_change": 7246931
     },
     {
       "year": 2023,
@@ -376,10 +376,10 @@
       "other_exp": 1654617.01,
       "interest_exp": 138366.79,
       "net_result": 5258820.36,
-      "debt": 15584826.7,
-      "residents": 62512,
-      "debt_per_capita": 249.31,
-      "debt_change": 929468.34
+      "debt": 16254488.11,
+      "residents": 62955,
+      "debt_per_capita": 258.19,
+      "debt_change": 148213.11
     },
     {
       "year": 2024,
@@ -414,10 +414,10 @@
       "other_exp": 2536574.37,
       "interest_exp": 411931.21,
       "net_result": 1406879.75,
-      "debt": 20486466.99,
-      "residents": 62749,
-      "debt_per_capita": 326.48,
-      "debt_change": 4901640.29
+      "debt": 20976141.3,
+      "residents": 63180,
+      "debt_per_capita": 332.01,
+      "debt_change": 4721653.19
     },
     {
       "year": 2025,
@@ -452,10 +452,10 @@
       "other_exp": 2128449.9,
       "interest_exp": 436054.5,
       "net_result": -1216383.24,
-      "debt": 26912234.11,
-      "residents": 62743,
-      "debt_per_capita": 428.93,
-      "debt_change": 6425767.12
+      "debt": 27332509.8,
+      "residents": 63184,
+      "debt_per_capita": 432.59,
+      "debt_change": 6356368.5
     }
   ],
   "consolidated": [
@@ -1005,11 +1005,11 @@
     },
     {
       "year": 2026,
-      "capital_expenses": 15657789.56,
+      "capital_expenses": 16403329.0,
       "capital_grants": 4904980.09,
       "income_tax": 29030983.71,
-      "property_tax": 12769560.87,
-      "fines": 970631.64,
+      "property_tax": 12770849.46,
+      "fines": 971707.3,
       "loans_received": 5727425.42,
       "principal_paid": 2319303.82
     }
@@ -1049,7 +1049,7 @@
     "2023": 235746.26,
     "2024": 273241.17,
     "2025": 403451.31,
-    "2026": 970631.64
+    "2026": 971707.3
   },
   "budget": {
     "year": 2026,
@@ -1057,8 +1057,8 @@
       "current": {
         "approved": 82514842.0,
         "amended": 93338570.36,
-        "executed": 93805406.15,
-        "pct": 100.5
+        "executed": 93862632.89,
+        "pct": 100.56
       },
       "capital": {
         "approved": 21563513.0,
@@ -1075,22 +1075,22 @@
       "total": {
         "approved": 110986115.0,
         "amended": 117546585.18,
-        "executed": 115738497.94,
-        "pct": 98.46
+        "executed": 115795724.68,
+        "pct": 98.51
       }
     },
     "expenses": {
       "current": {
         "approved": 52861209.0,
-        "amended": 57115128.76,
-        "executed": 54054262.03,
-        "pct": 94.64
+        "amended": 57284978.96,
+        "executed": 55008034.84,
+        "pct": 96.03
       },
       "capital": {
         "approved": 28138811.0,
         "amended": 19858899.39,
-        "executed": 15657789.56,
-        "pct": 78.85
+        "executed": 16403329.0,
+        "pct": 82.6
       },
       "financial": {
         "approved": 3870065.0,
@@ -1100,9 +1100,9 @@
       },
       "total": {
         "approved": 84870085.0,
-        "amended": 81295044.88,
-        "executed": 73618304.36,
-        "pct": 90.56
+        "amended": 81464895.08,
+        "executed": 75317616.61,
+        "pct": 92.45
       }
     },
     "programs": [
@@ -1112,13 +1112,13 @@
         "capital": {
           "approved": 2420000.0,
           "amended": 2854629.0,
-          "executed": 2346080.88,
-          "pct": 82.19
+          "executed": 2681510.87,
+          "pct": 93.94
         },
         "approved": 15821552.0,
         "amended": 17547660.44,
-        "executed": 16415271.29,
-        "pct": 93.5
+        "executed": 16819713.43,
+        "pct": 95.9
       },
       {
         "code": 1,
@@ -1126,13 +1126,13 @@
         "capital": {
           "approved": 1935283.0,
           "amended": 2751165.87,
-          "executed": 2066764.55,
-          "pct": 75.12
+          "executed": 2359837.78,
+          "pct": 85.78
         },
         "approved": 8886083.0,
         "amended": 11618115.87,
-        "executed": 9925112.94,
-        "pct": 85.4
+        "executed": 10999665.85,
+        "pct": 94.7
       },
       {
         "code": 6,
@@ -1140,13 +1140,13 @@
         "capital": {
           "approved": 2157300.0,
           "amended": 4144178.1,
-          "executed": 3758011.69,
-          "pct": 90.68
+          "executed": 3798496.13,
+          "pct": 91.66
         },
         "approved": 5264785.0,
         "amended": 7897784.26,
-        "executed": 7321319.6,
-        "pct": 92.7
+        "executed": 7431713.09,
+        "pct": 94.1
       },
       {
         "code": 9,
@@ -1154,13 +1154,13 @@
         "capital": {
           "approved": 2996036.0,
           "amended": 507168.0,
-          "executed": 158473.18,
-          "pct": 31.25
+          "executed": 195988.18,
+          "pct": 38.64
         },
         "approved": 9752188.0,
-        "amended": 7881412.12,
-        "executed": 7218256.5,
-        "pct": 91.6
+        "amended": 8051262.32,
+        "executed": 7256001.5,
+        "pct": 90.1
       },
       {
         "code": 5,
@@ -1168,13 +1168,13 @@
         "capital": {
           "approved": 4237000.0,
           "amended": 2803515.0,
-          "executed": 2749650.92,
-          "pct": 98.08
+          "executed": 2764153.7,
+          "pct": 98.6
         },
         "approved": 8031187.0,
         "amended": 6628527.0,
-        "executed": 6481551.77,
-        "pct": 97.8
+        "executed": 6513168.11,
+        "pct": 98.3
       },
       {
         "code": 2,
@@ -1182,13 +1182,13 @@
         "capital": {
           "approved": 13173047.0,
           "amended": 5786714.42,
-          "executed": 3600987.89,
-          "pct": 62.23
+          "executed": 3625521.89,
+          "pct": 62.65
         },
         "approved": 15703949.0,
         "amended": 8272772.48,
-        "executed": 5811179.74,
-        "pct": 70.2
+        "executed": 5848918.06,
+        "pct": 70.7
       },
       {
         "code": 10,
@@ -1201,7 +1201,7 @@
         },
         "approved": 5701920.0,
         "amended": 5656138.0,
-        "executed": 5610626.96,
+        "executed": 5612982.16,
         "pct": 99.2
       },
       {
@@ -1215,7 +1215,7 @@
         },
         "approved": 5466778.0,
         "amended": 5227142.0,
-        "executed": 4962415.67,
+        "executed": 4962884.52,
         "pct": 94.9
       },
       {
@@ -1252,43 +1252,43 @@
         "name": "Revitalizácia verejných priestranstiev",
         "approved": 13163047.0,
         "amended": 5537714.42,
-        "executed": 3352008.99,
-        "pct": 60.53
+        "executed": 3376542.99,
+        "pct": 60.97
       },
       {
         "name": "Mestská polícia",
         "approved": 4237000.0,
         "amended": 2803515.0,
-        "executed": 2749650.92,
-        "pct": 98.08
+        "executed": 2764153.7,
+        "pct": 98.6
       },
       {
         "name": "Obnova a výstavba verejných budov a bytových domov",
         "approved": 2080300.0,
         "amended": 3802978.1,
-        "executed": 3594976.44,
-        "pct": 94.53
+        "executed": 3635440.38,
+        "pct": 95.59
       },
       {
         "name": "Investície v oblasti školstva",
         "approved": 2996036.0,
         "amended": 471670.0,
-        "executed": 122975.5,
-        "pct": 26.07
+        "executed": 160490.5,
+        "pct": 34.03
       },
       {
         "name": "Správa mestského majetku a právny servis",
         "approved": 2420000.0,
         "amended": 2828000.0,
-        "executed": 2344223.58,
-        "pct": 82.89
+        "executed": 2655274.09,
+        "pct": 93.89
       },
       {
         "name": "Miestne komunikácie",
         "approved": 802100.0,
         "amended": 1020352.0,
-        "executed": 752235.7,
-        "pct": 73.72
+        "executed": 991697.66,
+        "pct": 97.19
       },
       {
         "name": "Šport",
@@ -1308,8 +1308,8 @@
         "name": "Parkovanie",
         "approved": 426373.0,
         "amended": 593753.0,
-        "executed": 224132.91,
-        "pct": 37.75
+        "executed": 277744.18,
+        "pct": 46.78
       },
       {
         "name": "Riadenie dopravy",
@@ -1336,7 +1336,7 @@
         "name": "Komunálne služby mesta",
         "approved": 25000.0,
         "amended": 245200.0,
-        "executed": 148851.45,
+        "executed": 148871.95,
         "pct": 60.71
       },
       {
@@ -1371,11 +1371,11 @@
         "name": "Správa mestského úradu",
         "approved": 0.0,
         "amended": 26629.0,
-        "executed": 1857.3,
-        "pct": 6.97
+        "executed": 26236.78,
+        "pct": 98.53
       }
     ],
-    "until": "2026-12-28",
+    "until": "2026-12-29",
     "loans_received": 5727425.42,
     "principal_paid": 2319303.82
   },

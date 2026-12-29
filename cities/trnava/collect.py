@@ -15,7 +15,6 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
 
 from common import register  # noqa: E402
 from common.checks import Rejected  # noqa: E402
@@ -25,7 +24,6 @@ RAW = register.RAW / "trnava"
 ICO, RUZ_ID = "00313114", 5170
 EGOV_BUDGET_URL = "https://egov.trnava.sk/default.aspx?NavigationState=801:0:"
 EGOV_FIELD = "Portal1$part2029$"
-EGOV_POP_URL = "https://egov.trnava.sk/Default.aspx?NavigationState=880:0::plac2009:_144107_5_1"
 NOTHING = {"approved": 0.0, "amended": 0.0, "executed": 0.0, "pct": 0.0}
 
 # All companies with a city share and all contributory organisations, plus the seniors' home.
@@ -54,24 +52,6 @@ def parse_sk_euro(text: str) -> float:
 
 def parse_sk_pct(text: str) -> float:
     return float(text.replace("%", "").replace("\u00a0", "").replace(" ", "").replace(",", ".").strip())
-
-
-def load_population(stored: bool) -> dict[int, int]:
-    body = register.fetch_bytes(EGOV_POP_URL, RAW / "population.xml", stored)
-    root = ET.fromstring(body)
-    columns = [c.get("name", "").strip() for c in root.iter("column")]
-    if "Rok" not in columns or "Počet občanov spolu" not in columns:
-        raise Rejected("population.xml missing expected columns")
-    year_i = columns.index("Rok")
-    pop_i = columns.index("Počet občanov spolu")
-    result: dict[int, int] = {}
-    for row in root.iter("row"):
-        yr = int(re.sub(r"\s+", "", row.get(f"col_{year_i}", "")))
-        pop = int(re.sub(r"\s+", "", row.get(f"col_{pop_i}", "")))
-        result[yr] = pop
-    if not result:
-        raise Rejected("population.xml has no rows")
-    return result
 
 
 def egov_rows(html: str) -> list[list[str]]:
@@ -246,11 +226,12 @@ def check_official(official: dict, indiv: list[dict], history: list[dict]) -> No
     budget = {r["year"]: r for r in history}
     for row in official["statutory_debt"]["rows"]:
         year = row["year"]
-        debt = row["base"] * row["debt_pct"] / 100
-        # Statutory debt = loans in the balance sheet + supplier credits (under 0.7 million)
-        rest = debt - by_year[year]["bank_loans"] - by_year[year]["state_loans"]
-        if not -20_000 < rest < 700_000:
-            raise Rejected(f"official.json: debt ratio {year} does not agree with the balance sheet ({rest:,.0f})")
+        # Bank loans in the balance sheet are up to 12,144 euros higher (2018) and have no supplier credit
+        rest = by_year[year]["bank_loans"] + by_year[year]["state_loans"] + row["supplier_credit"] - row["debt"]
+        if not -1 < rest < 15_000:
+            raise Rejected(f"official.json: debt {year} does not agree with the balance sheet ({rest:,.0f})")
+        if abs(row["debt"] / row["base"] * 100 - row["debt_pct"]) > 0.0051:
+            raise Rejected(f"official.json: debt ratio {year} does not agree with the debt")
         if year - 1 in budget and not 0 < row["base"] - budget[year - 1]["current_revenues"] < 5_000_000:
             raise Rejected(f"official.json: current revenues {year - 1} do not agree with the budget portal")
     a = official["account"]
@@ -274,7 +255,11 @@ def main() -> None:
     # The portal shows the city without its schools, so its current revenues are only a check
     history = [{k: v for k, v in r.items() if k != "current_revenues"} for r in history]
     current = {k: v for k, v in budgets[-1].items() if k != "codes"}
-    register.add_debt(indiv, {r["year"]: r["bank_loans"] for r in indiv}, load_population(args.stored))
+    register.add_debt(
+        indiv,
+        {r["year"]: r["debt"] for r in official["statutory_debt"]["rows"]},
+        {int(year): count for year, count in official["residents"]["rows"].items()},
+    )
     register.write_finance(
         FOLDER,
         {
