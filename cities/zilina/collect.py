@@ -91,6 +91,8 @@ def check_official(official: dict, indiv: list[dict]) -> None:
         if year - 1 in budget:
             # Up to 2017 the city added revenues outside of the budget to the current revenues
             outside = row["base"] - budget[year - 1]["current_revenues"]
+            if "outside_budget" in row:
+                check(f"debt ratio {year}, revenues outside of the budget", outside, row["outside_budget"])
             if not (0 < outside < 4_000_000 if year <= 2018 else abs(outside) <= 0.02):
                 raise Rejected(f"official.json: debt ratio {year} does not use the current revenues of {year - 1} ({outside:,.2f})")
     account, now, last = official["account"], official["budget"], max(by_year)

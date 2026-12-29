@@ -40,7 +40,7 @@
     ]
   },
   "residents": {
-    "note": "Residents with permanent residence on 31 December, Statistical Office, cube om7012rr, indicator U_OM_0005. The census of 2021 raised the number. The closing accounts quote other numbers from the register of the city (80 112 for 2025).",
+    "note": "Residents with permanent residence on 31 December, Statistical Office, cube om7012rr, indicator U_OM_0005. The census of 2021 raised the number. The closing accounts quote other numbers (80 112 for 2025, p. 224).",
     "rows": [
       {"year": 2014, "residents": 81155},
       {"year": 2015, "residents": 81114},
@@ -57,10 +57,10 @@
     ]
   },
   "statutory_debt": {
-    "note": "debt, debt_pct and base (current revenues of the previous year) in the part 'Prehľad o stave a vývoji dlhu' of the closing account of each year, printed pages 2014: 209, 2015: 213, 2016: 168 to 170, 2017: 164 and 165, 2018: 163, 2019: 186, 2020: 186, 2021: 212, 2022: 204, 2023: 215, 2024: 218, 2025: 224. 2014 and 2015: the variant with the repayable aid of the state. 2016 and 2017: the closing accounts left out the supplier loan for roads (published_debt, published_pct); the ministry of finance confirmed in 2019 that it belongs to the debt (controller_2018 p. 16) and the city adds it in loans_2026 (charts on PDF pages 6 and 8: 20 345 112 and 19 251 848 euros, 34.1 % and 31.2 %). debt and debt_pct of these two years are calculated: published_debt + supplier_loan, divided by base. base of 2014 to 2018 includes revenues outside of the budget, so it is higher than current_revenues of the previous year (outside_budget: printed for 2014, p. 209). other_loans: debt by law minus bank loans and state loans in the balance sheet, calculated. It is accrued interest, which the balance sheet has among bank loans ('Bankové úvery + nahromadené úroky'), and in 2015 also prefinancing, the short-term loan VÚB 1493/2015 for a European project (account_2015 p. 214).",
+    "note": "debt, debt_pct and base (current revenues of the previous year) in the part 'Prehľad o stave a vývoji dlhu' of the closing account of each year, printed pages 2014: 209, 2015: 213, 2016: 168 to 170, 2017: 164 and 165, 2018: 163, 2019: 186, 2020: 186, 2021: 212, 2022: 204, 2023: 215, 2024: 218, 2025: 224. 2014 and 2015: the variant with the repayable aid of the state. 2016 and 2017: the closing accounts left out the supplier loan for roads (published_debt, published_pct); the ministry of finance confirmed in 2019 that it belongs to the debt (controller_2018 p. 16) and the city adds it in loans_2026 (charts on PDF pages 6 and 8: 20 345 112 and 19 251 848 euros, 34.1 % and 31.2 %). debt and debt_pct of these two years are calculated: published_debt + supplier_loan, divided by base. base of 2014 to 2018 includes revenues outside of the budget, so it is higher than current_revenues of the previous year (outside_budget: printed for 2014, p. 209, and for 2015, p. 213). other_loans: debt by law minus bank loans and state loans in the balance sheet, calculated. It is accrued interest, which the balance sheet has among bank loans ('Bankové úvery + nahromadené úroky'), and in 2015 also prefinancing, the short-term loan VÚB 1493/2015 for a European project (account_2015 p. 214).",
     "rows": [
       {"year": 2014, "debt": 29749598.18, "debt_pct": 55.07, "base": 54025845.93, "other_loans": 0, "outside_budget": 4160593.74},
-      {"year": 2015, "debt": 27651274.38, "debt_pct": 51.16, "base": 54048864.47, "other_loans": -710571.56, "prefinancing": 710571.56},
+      {"year": 2015, "debt": 27651274.38, "debt_pct": 51.16, "base": 54048864.47, "other_loans": -710571.56, "outside_budget": 3475723.17, "prefinancing": 710571.56},
       {"year": 2016, "debt": 20345111.78, "debt_pct": 34.11, "base": 59644904.65, "other_loans": -10020.73, "published_debt": 13819824.38, "published_pct": 23.17, "supplier_loan": 6525287.4},
       {"year": 2017, "debt": 19251847.82, "debt_pct": 31.24, "base": 61632048.58, "other_loans": -8516.24, "published_debt": 13161579.58, "published_pct": 21.36, "supplier_loan": 6090268.24},
       {"year": 2018, "debt": 23154289.85, "debt_pct": 36.18, "base": 64004714.83, "other_loans": -6602.2},
