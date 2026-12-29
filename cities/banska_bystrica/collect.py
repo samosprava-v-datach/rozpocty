@@ -55,8 +55,21 @@ def check_official(official: dict, indiv: list[dict]) -> None:
             parts = budget[total["year"]][f"current_{side}"] + budget[total["year"]][f"capital_{side}"] + total[f"financial_{side}"]
             if abs(parts - total[side]) > 2:
                 raise Rejected(f"official.json: {side} {total['year']} do not add up ({parts:,.2f} and {total[side]:,.2f})")
-    if official["account"]["year"] != max(by_year):
+    account = official["account"]
+    year = account["year"]
+    if year != max(by_year):
         raise Rejected("official.json: account is not from the last year")
+    # The principal paid includes the housing fund loan, which is not part of the debt by law
+    principal = {r["year"]: r["principal"] for r in official["statutory_debt"]["rows"]}
+    left = principal[year - 1] + account["housing_fund_loan_previous"] + account["loans_received"] - account["principal_paid"]
+    if abs(left - principal[year] - account["housing_fund_loan"]) > 2:
+        raise Rejected(f"official.json: loans received and principal paid in {year} do not explain the change of the loans")
+    planned = sum(account[k] for k in ("debt_september", "new_csob_loan", "loan_limit_eib", "loan_limit_csob"))
+    if abs(planned - account["debt_with_undrawn_loans"]) > 1:
+        raise Rejected(f"official.json: debt {year} with the loans not drawn yet does not add up")
+    fund = account["reserve_fund_start"] + account["reserve_fund_added"] - account["reserve_fund_used"]
+    if abs(fund - account["reserve_fund_end"]) > 1:
+        raise Rejected(f"official.json: reserve fund {year} does not add up")
 
 
 def main() -> None:
