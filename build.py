@@ -20,9 +20,8 @@ CONTACT = "samosprava.data.opravy@gmail.com"
 OTHER_SITES = [
     ("municipal-tracker", "Hlasovania v mestách a krajoch"),
     ("bratislava-crzp", "Výdavky mesta Bratislava"),
-    ("bratislava-byvanie", "Byty a obyvatelia Bratislavy"),
     ("trnava-crzp", "Výdavky mesta Trnava"),
-    ("trnava-byvanie", "Byty a obyvatelia Trnavy"),
+    ("byvanie", "Byty a obyvatelia miest"),
 ]
 
 
