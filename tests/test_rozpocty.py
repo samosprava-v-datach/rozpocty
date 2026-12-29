@@ -191,23 +191,37 @@ class DebtByLaw(unittest.TestCase):
                     with self.subTest(city=name, year=row["year"], field=field), self.assertRaisesRegex(checks.Rejected, str(row["year"])):
                         module.check_official(wrong, finance["individual"])
 
+    def test_debt_that_differs_from_the_balance_sheet_is_rejected(self) -> None:
+        for name, module in self.CITIES.items():
+            finance, official = city(name)
+            for i, row in enumerate(finance["individual"]):
+                wrong = copy.deepcopy(finance["individual"])
+                wrong[i]["bank_loans"] += 50_000
+                with self.subTest(city=name, year=row["year"]), self.assertRaisesRegex(checks.Rejected, str(row["year"])):
+                    module.check_official(official, wrong)
+
     def test_loans_of_controlled_companies_explain_the_consolidated_loans(self) -> None:
         not_controlled = {
-            "banska_bystrica": {"STEFE Banská Bystrica, a. s.", "Dopravný podnik mesta Banská Bystrica, a. s."},
+            "banska_bystrica": {"STEFE Banská Bystrica, a. s.", "Dopravný podnik mesta Banská Bystrica, a. s.", "Dom kultúry BB, s. r. o."},
             "nitra": set(),
-            "presov": {"SPRAVBYTKOMFORT, a. s., Prešov"},
+            # The city controls FC TATRAN, but its loan of 825 euros is not in the consolidated table
+            "presov": {"SPRAVBYTKOMFORT, a. s., Prešov", "FC TATRAN Prešov, a. s."},
             "trencin": {"Trenčianske vodárne a kanalizácie, a. s."},
-            "zilina": {"Severoslovenské vodárne a kanalizácie, a. s."},
+            "zilina": {
+                "Severoslovenské vodárne a kanalizácie, a. s.",
+                "Žilinské komunikácie, a. s.",
+                "Integrovaná doprava Žilinského a Trenčianskeho kraja, s. r. o.",
+            },
         }
+        # Two car loans of companies of Prešov that are not bank loans in their own statements
+        car_loans = {"presov": 22_972.16}
         for name, left_out in not_controlled.items():
             with self.subTest(city=name):
                 finance, _ = city(name)
                 self.assertLessEqual(left_out, {e["name"] for e in finance["entities"]})
                 own, group = finance["individual"][-1], finance["consolidated"][-1]
                 companies = sum(e["bank_loans"] for e in finance["entities"] if e["name"] not in left_out)
-                # Prešov counts two car loans of its companies (22 972 euros) that are not bank loans in their statements
-                delta = 25_000 if name == "presov" else 100
-                self.assertAlmostEqual(own["bank_loans"] + companies, group["bank_loans"], delta=delta)
+                self.assertAlmostEqual(own["bank_loans"] + companies + car_loans.get(name, 0), group["bank_loans"], delta=100)
 
 
 class Trnava(unittest.TestCase):

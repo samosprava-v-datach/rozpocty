@@ -92,6 +92,12 @@ summary { cursor: pointer; color: var(--brand); font-weight: 600; }
 .text li { max-width: 68ch; margin-bottom: 8px; }
 .site-foot p { margin: 0; }
 
+/* Two charts next to each other are too narrow for whole years */
+@media (max-width: 1060px) {
+  .split .year span { display: none; }
+  .split .val { font-size: 12px; }
+}
+
 @media (max-width: 760px) {
   main > section { padding-block: 22px 40px; }
   .intro { padding-block: 14px 32px; }

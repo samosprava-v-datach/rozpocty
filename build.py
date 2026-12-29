@@ -521,14 +521,14 @@ def render_overview(comparison: dict, cities: list[tuple[City, dict]]) -> str:
     )
     body = f"""<div class="wrap intro">
 <h1>Koľko dlhujú krajské mestá</h1>
-<p class="lead">Najviac v pomere k svojim výnosom dlhuje {top["name"]} (<strong>{fmt_pct(top["debt_pct"], 1)}</strong> ročných výnosov), najmenej {low["name"]} (<strong>{fmt_pct(low["debt_pct"], 1)}</strong>). Po kliknutí na názov mesta sa otvorí jeho podrobná stránka.</p>
+<p class="lead">Najviac v pomere k svojim výnosom dlhuje {top["name"]} (<strong>{fmt_pct(top["debt_pct"], 1)}</strong> ročných výnosov), najmenej {low["name"]} (<strong>{fmt_pct(low["debt_pct"], 1)}</strong>). Odkazy pri sumách vedú na podrobnú stránku každého mesta.</p>
 <dl class="figures">{figures}</dl>
 </div>
 
 <section>
 <h2>Dlh miest v pomere k ich výnosom ({year})</h2>
 {legal_bars(peers, pages) if legal else peer_bars(peers, "", pages)}
-<p class="note">Dlh sú bankové úvery a pôžičky od štátu na konci roka {year}. Porovnávame ho s výnosmi mesta za celý rok, bez rezerv a opravných položiek.{"" if legal else " Nie je to ukazovateľ podľa zákona."} Bratislava a Košice odovzdávajú časť daní mestským častiam, ktorých výnosy ani dlhy v grafe nie sú, preto sa s ostatnými mestami dajú porovnať iba približne. Na stránkach miest sa dlh môže od grafu líšiť, lebo väčšina z nich uvádza dlh podľa zákona. Najväčší rozdiel majú Košice, kde doň patrí aj úver na opravu ciest, ktorý v súvahe nie je medzi bankovými úvermi.</p>
+<p class="note">Dlh sú bankové úvery a pôžičky od štátu na konci roka {year}. Porovnávame ho s výnosmi mesta za celý rok, bez rezerv a opravných položiek.{"" if legal else " Nie je to ukazovateľ podľa zákona."} Bratislava a Košice odovzdávajú časť daní mestským častiam, ktorých výnosy ani dlhy v grafe nie sú, preto sa s ostatnými mestami dajú porovnať iba približne. Sumy v úvode a na stránkach miest sa môžu od grafu líšiť, lebo pri väčšine miest ide o dlh podľa zákona. Najväčší rozdiel majú Košice, kde doň patrí aj úver na opravu ciest, ktorý v súvahe nie je medzi bankovými úvermi.</p>
 {legal_note}
 {scroll_table(head, rows)}
 </section>

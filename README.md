@@ -55,10 +55,11 @@ The links between the pages and the overview are made by `build.py`.
   Košice shows it too. It includes a loan for roads that the balance sheet does not have among
   bank loans, so it is higher than in the comparison of cities. Banská Bystrica, Nitra, Prešov,
   Trenčín and Žilina show the debt by law as well. It differs from the balance sheet by loans for
-  EU projects, supplier loans, a housing loan or accrued interest; `check_official` of every city
-  names them.
-- **Ratio by law.** Nitra did not publish it for 2014 to 2019, so it is calculated. Žilina left a
-  supplier loan out in 2016 and 2017, its page adds it and quotes the published ratios too.
+  EU projects, supplier loans, a housing loan or accrued interest. `official.json` of every city
+  names them and `check_official` rejects any other difference.
+- **Ratio by law.** Košice did not publish it for 2014 and 2017 and Nitra for 2014 to 2019, so it
+  is calculated. Žilina left a supplier loan out in 2016 and 2017, its page adds it and quotes the
+  published ratios too.
 - **Provisions.** Bratislava cancels and creates them again every year, which adds the same
   money to revenues and expenses. Banská Bystrica did it up to 2018. Their pages leave them out
   (`without_provisions`). The comparison of cities leaves them out for all.

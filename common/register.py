@@ -288,7 +288,8 @@ def entity_rows(entities: list[dict], stored: bool) -> list[dict]:
             vs = list(pool.map(lambda vid: ruz_json(f"uctovny-vykaz?id={vid}", f"uv_{vid}", stored), vids))
 
         if ent["kind"] == "company":
-            by_template = {v.get("idSablony"): v for v in vs if v.get("obsah", {}).get("tabulky")}
+            # The first statement of a template, as for the organisations below
+            by_template = {v.get("idSablony"): v for v in reversed(vs) if v.get("obsah", {}).get("tabulky")}
             if POD_TEMPLATE in by_template:
                 metrics = extract_pod_company(by_template[POD_TEMPLATE], template(POD_TEMPLATE, stored))
             elif MICRO_TEMPLATE in by_template:
