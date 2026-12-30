@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "individual": [
     {
       "year": 2014,
@@ -1008,10 +1008,10 @@
       "capital_expenses": 16403329.0,
       "capital_grants": 4904980.09,
       "income_tax": 29030983.71,
-      "property_tax": 12770849.46,
-      "fines": 971707.3,
+      "property_tax": 12795235.01,
+      "fines": 972721.3,
       "loans_received": 5727425.42,
-      "principal_paid": 2319303.82
+      "principal_paid": 2444303.82
     }
   ],
   "results": [
@@ -1049,16 +1049,16 @@
     "2023": 235746.26,
     "2024": 273241.17,
     "2025": 403451.31,
-    "2026": 971707.3
+    "2026": 972721.3
   },
   "budget": {
     "year": 2026,
     "revenues": {
       "current": {
         "approved": 82514842.0,
-        "amended": 93338570.36,
-        "executed": 93862632.89,
-        "pct": 100.56
+        "amended": 93353940.36,
+        "executed": 93930658.14,
+        "pct": 100.62
       },
       "capital": {
         "approved": 21563513.0,
@@ -1074,17 +1074,17 @@
       },
       "total": {
         "approved": 110986115.0,
-        "amended": 117546585.18,
-        "executed": 115795724.68,
-        "pct": 98.51
+        "amended": 117561955.18,
+        "executed": 115863749.93,
+        "pct": 98.56
       }
     },
     "expenses": {
       "current": {
         "approved": 52861209.0,
-        "amended": 57284978.96,
-        "executed": 55008034.84,
-        "pct": 96.03
+        "amended": 57300348.96,
+        "executed": 55034329.09,
+        "pct": 96.05
       },
       "capital": {
         "approved": 28138811.0,
@@ -1095,14 +1095,14 @@
       "financial": {
         "approved": 3870065.0,
         "amended": 4321016.73,
-        "executed": 3906252.77,
-        "pct": 90.4
+        "executed": 4031252.77,
+        "pct": 93.29
       },
       "total": {
         "approved": 84870085.0,
-        "amended": 81464895.08,
-        "executed": 75317616.61,
-        "pct": 92.45
+        "amended": 81480265.08,
+        "executed": 75468910.86,
+        "pct": 92.62
       }
     },
     "programs": [
@@ -1116,8 +1116,8 @@
           "pct": 93.94
         },
         "approved": 15821552.0,
-        "amended": 17547660.44,
-        "executed": 16819713.43,
+        "amended": 17563030.44,
+        "executed": 16837574.15,
         "pct": 95.9
       },
       {
@@ -1145,7 +1145,7 @@
         },
         "approved": 5264785.0,
         "amended": 7897784.26,
-        "executed": 7431713.09,
+        "executed": 7431615.24,
         "pct": 94.1
       },
       {
@@ -1159,7 +1159,7 @@
         },
         "approved": 9752188.0,
         "amended": 8051262.32,
-        "executed": 7256001.5,
+        "executed": 7252520.3,
         "pct": 90.1
       },
       {
@@ -1173,7 +1173,7 @@
         },
         "approved": 8031187.0,
         "amended": 6628527.0,
-        "executed": 6513168.11,
+        "executed": 6513146.91,
         "pct": 98.3
       },
       {
@@ -1229,8 +1229,8 @@
         },
         "approved": 5226958.0,
         "amended": 5090405.98,
-        "executed": 4853586.46,
-        "pct": 95.3
+        "executed": 4864019.64,
+        "pct": 95.6
       },
       {
         "code": 7,
@@ -1243,8 +1243,8 @@
         },
         "approved": 1144620.0,
         "amended": 1154070.0,
-        "executed": 1112730.66,
-        "pct": 96.4
+        "executed": 1114331.26,
+        "pct": 96.6
       }
     ],
     "capital_items": [
@@ -1375,9 +1375,9 @@
         "pct": 98.53
       }
     ],
-    "until": "2026-12-29",
+    "until": "2026-12-30",
     "loans_received": 5727425.42,
-    "principal_paid": 2319303.82
+    "principal_paid": 2444303.82
   },
   "entities": [
     {
