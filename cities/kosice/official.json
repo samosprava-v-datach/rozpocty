@@ -61,11 +61,12 @@
     "overdue_payables": 0
   },
   "budget": {
-    "note": "budget_2026: part 'PR čerpanie', p. 1 to 13, tram track p. 7; debt p. 2 of the text part. Principal: 2161733 of long-term loans and 4000000 of the revolving loan. Change it when the city publishes a newer report.",
+    "note": "budget_2026: part 'PR čerpanie', p. 1 to 13, tram track p. 7; debt p. 2 of the text part. loans_received is only the revolving loan (p. 56 of the text part), road_loan the new SLSP loan 2026 to 2036 from 'Stav dlhu k 30.6.2026'. Principal: 2161733 of long-term loans and 4000000 of the revolving loan. Change it when the city publishes a newer report.",
     "year": 2026,
     "until": "2026-06-30",
     "loans_received": 12000000,
     "principal_paid": 6161733,
+    "road_loan": 4812889,
     "debt": 77935054.96,
     "debt_pct": 26.4,
     "tram_track": 15540273,
